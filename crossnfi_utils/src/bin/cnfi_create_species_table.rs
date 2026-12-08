@@ -13,15 +13,17 @@ async fn main() -> Result<()> {
     let sh = Shell::new()?;
     sh.change_dir(&base);
 
-    /*
+    // /* comment out block to not reimport col
     // drop  schema, create schema 
     let schema_creation = sh.read_file(base.join("cnfi_schema.sql"))?;
     for command in schema_creation.split(";") {
         client.execute(command, &[]).await?;
     }
-    */
+    // */
+
     let load_files = vec![
-        //"species_list_col.load", "col_vernacular_names.load"//, 
+        // comment out next line to not reimport col
+        "species_list_col.load", "col_vernacular_names.load", 
         "especies_españa.load",         "species_list_fia.load", 
         "fia_matches_corrections.load", "ifn_corrections.load", 
 
