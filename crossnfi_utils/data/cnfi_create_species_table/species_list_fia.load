@@ -1,0 +1,43 @@
+LOAD CSV
+     FROM './v9-5_2024-10_FIATreeList.csv' (guide_version, island_only_import, invalid_on_p2_3_import, woodland_import, fia_code, common_name, genus, species, variety, subspecies, PLANTS_code, scientific, past_nrs_import, past_pnw_import, past_rmrs_import, past_srs_import, historic_carribean_import, historic_pacific_import, historic_urban_import, historic_p2_import, list_status)
+     INTO postgresql:///DBNAME?cnfi.fia_species_list_import (guide_version, island_only_import, invalid_on_p2_3_import, woodland_import, fia_code, common_name, genus, species, variety, subspecies, PLANTS_code, scientific, past_nrs_import, past_pnw_import, past_rmrs_import, past_srs_import, historic_carribean_import, historic_pacific_import, historic_urban_import, historic_p2_import, list_status)
+
+WITH      truncate,
+          skip header = 1,
+          fields optionally enclosed by '"',
+          fields escaped by double-quote,
+          fields terminated by ','
+
+SET       client_encoding to 'latin1',
+          work_mem to '16MB', 
+          maintenance_work_mem to '512MB',
+          search_path TO 'fia',
+          role TO 'ddl_admin',
+          standard_conforming_strings to 'on'
+
+BEFORE LOAD DO
+    $$ drop table if exists cnfi.fia_species_list_import cascade; $$,
+    $$ create table cnfi.fia_species_list_import (
+        guide_version text, 
+        island_only_import text,
+        invalid_on_p2_3_import text,
+        woodland_import text,
+        fia_code integer, 
+        common_name text, 
+        genus text, 
+        species text,
+        variety text, 
+        subspecies text,
+        PLANTS_code text,
+        scientific text,
+        past_nrs_import text, 
+        past_pnw_import text,
+        past_rmrs_import text,
+        past_srs_import text,
+        historic_carribean_import text, 
+        historic_pacific_import text,
+        historic_urban_import text,
+        historic_p2_import text, 
+        list_status text
+       );
+  $$;

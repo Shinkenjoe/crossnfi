@@ -1,13 +1,25 @@
-use std::fs;
 use std::io::Read;
 use std::path::{PathBuf};
 use tokio::task::JoinHandle;
 use tokio_postgres::types::FromSqlOwned;
 use tokio_postgres::{connect, NoTls, Client };
+use serde::{Deserialize};
 //use tokio_postgres::row::Row;
 // use std::any::Any;
 
 pub mod bwi;
+
+
+/// configuration struct holding data like
+/// - database connection and authentication
+/// - data folder for big extern data (eg catalogue of life)
+#[derive(Debug, Deserialize)]
+pub struct Config {
+    pub database : String, 
+    pub user : String, 
+    pub password : String, 
+    pub data_folder: String,
+}
 
 
 /// specifies the names of tables and columns to be modified by
@@ -861,13 +873,6 @@ where T: FromSqlOwned + std::fmt::Display + PartialEq<T> + Copy {
 }
 
 
-struct ConnectionParameters {
-    user : String, 
-    password : String, 
-    database : String,
-}
-
-
 
 /// connect to the crossnfi database
 /// the connection details have to be specified in txt-files in the directory
@@ -878,9 +883,9 @@ struct ConnectionParameters {
 /// managing task running in the background. 
 pub async fn connect_crossnfi() -> Result<(Client, JoinHandle<()>),
                                        Box<dyn std::error::Error + Send + Sync + 'static>> {
-    let conn_param = read_connection_parameters();
+    let config = read_config_parameters();
     let conn_string = format!("user={} password={} dbname={} host=localhost", 
-                              conn_param.user, conn_param.password, conn_param.database);
+                              config.user, config.password, config.database);
     let (client, connection) = connect(&conn_string, NoTls).await?;
     let conn_handle = tokio::spawn(async move {
         if let Err(e) = connection.await {
@@ -892,35 +897,18 @@ pub async fn connect_crossnfi() -> Result<(Client, JoinHandle<()>),
 
 /// create a ConnectionParameters struct by reading the text files in the
 /// data directory
-fn read_connection_parameters() -> ConnectionParameters {
+pub fn read_config_parameters() -> Config {
     let base = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let mut password_path = base.clone();
-    password_path.push(PathBuf::from("data/connection/password.txt"));
-    let mut password = String::new();
-    fs::File::open(password_path)
-        .expect("Password file not found as /data/connection/password.txt")
-        .read_to_string(&mut password)
-        .expect("Password file could not be read");
-    let mut user_path = base.clone();
-    user_path.push(PathBuf::from("data/connection/user.txt"));
-    let mut user = String::new();
-    fs::File::open(user_path)
-        .expect("User file not found as /data/connection/user.txt")
-        .read_to_string(&mut user)
-        .expect("User file could not be read");
-    let mut database_path = base.clone();
-    database_path.push(PathBuf::from("data/connection/database.txt"));
-    let mut database = String::new();
-    fs::File::open(database_path)
-        .expect("Database file not found as /data/connection/database.txt")
-        .read_to_string(&mut database)
-        .expect("Database file could not be read");
-        ConnectionParameters {
-            user : user.trim().to_string(),
-            password : password.trim().to_string(),
-            database : database.trim().to_string(),
-        }
-     
+    let config_path = base.join("cnfi_configuration.json");
+    let config : Config = serde_json::from_reader(
+        std::fs::File::open(base.join("cnfi_configuration.json"))
+            .expect(
+                format!("could not open configuration file '{:?}'", &config_path)
+            .as_str()))
+        .expect(format!("could not process config file '{:?}'\n\
+                         containing database connection, data_folder info \
+                         which has to be supplied by the user", &config_path).as_str());
+    config    
 }
 
 
@@ -934,20 +922,20 @@ mod tests {
     
     #[fixture]
     #[once]
-    fn conn_params() -> ConnectionParameters {
-        read_connection_parameters()
+    fn conn_params() -> Config {
+        read_config_parameters()
     }
     
     #[allow(unused_variables)]
-    async fn install_test_database_query(conn_params : &ConnectionParameters) {
+    async fn install_test_database_query(conn_params : &Config) {
         let (client, _conn_handle) = connect_crossnfi().await.
             expect("Could not connect");
         let mut test_data_sql = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
         test_data_sql.push(PathBuf::from("data/test/create_test_data.sql"));
         let mut test_dump = String::new();
-        let _bytes_read = fs::File::open(test_data_sql)
-            .expect("Couldn't open test sql dump")
-            .read_to_string(&mut test_dump)
+        let mut file = std::fs::File::open(test_data_sql)
+            .expect("Couldn't open test sql dump");
+        let _bytes_read = Read::read_to_string(&mut file, &mut test_dump)
             .expect("Couldn't read test sql dump");
         let statements = test_dump.split_inclusive(";")
             .map(|s| s.to_string())
@@ -965,7 +953,7 @@ mod tests {
 
     #[fixture]
     #[once]
-    fn install_test_database(conn_params : &ConnectionParameters) -> i32 {
+    fn install_test_database(conn_params : &Config) -> i32 {
         task::block_in_place(||{
             let handle = tokio::runtime::Handle::current();
             handle.block_on(install_test_database_query(conn_params));

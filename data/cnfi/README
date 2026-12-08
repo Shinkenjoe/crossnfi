@@ -1,0 +1,27 @@
+Assumptions: the BWI data along with the lookup tables are set up 
+             in the postgres database under the schema name 'bwi'. 
+
+1. Download the Catalogue of Life data-dump, 
+2. execute 'cnfi_schema.sql' as a postgres superuser, eg 
+   psql -X --set ON_ERROR_STOP=on --single-transaction DBNAME < PATH_TO_FILE
+3. in the file 'species_list_col.load' change the placeholder PATH_TO_FILE to the path to 
+   the downloaded file 'NameUsage.tsv' and the placeholder DBNAME to the name of your db. 
+4. load the col data by 
+   pgloader ./species_list_col.load
+5. load the FIA species list, substituting the atabase name for the placeholder 'DBNÀME'
+   pgloader ./species_list_fia.load
+6. load the matchup_corrections data by
+   pgloader ./fia_matches_corrections_load, substituting the placeholde 'DBNAME'
+7. load the IFN species list 
+   pgloader especies_españa.load
+8. load the IFN species list corrections
+   pgloader ifn_corrections.load 
+
+
+
+7. run the crossnfi_utils script for creating the cnfi.species table
+   cargo run --bin cnfi_create_species table
+
+In the folder related files. there is a python script, obtained by AI (Gemini) and adapted,  which was used for creating 'fia_species_matched.csv' along with a csv of names in need 
+of correction, fed to the AI. Also there is a sql script used as basis for the crossnfi_utils
+script.

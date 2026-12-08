@@ -1,0 +1,26 @@
+LOAD CSV
+     FROM './especies_español.csv' (id, name, valid_region, source, tree)
+     INTO postgresql:///DBNAME?cnfi.ifn_species (id, name, valid_region, source, tree)
+
+WITH      truncate,
+          skip header = 1,
+          fields terminated by ',',
+          fields optionally enclosed by '"',
+          fields escaped by double-quote
+
+SET       client_encoding to 'latin1',
+          work_mem to '16MB', 
+          maintenance_work_mem to '512MB',
+          search_path TO 'fia',
+          role TO 'ddl_admin',
+          standard_conforming_strings to 'on'
+
+BEFORE LOAD DO
+    $$ drop table if exists cnfi.ifn_species; $$,
+    $$ create table cnfi.ifn_species (
+       id integer, 
+       name text, 
+       valid_region text, 
+       source text, 
+       tree text);
+    $$;

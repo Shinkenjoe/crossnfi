@@ -1,0 +1,25 @@
+LOAD CSV
+     FROM './ifn_corrections.csv' (id, old_name, new_name, in_col)
+     INTO postgresql:///DBNAME?cnfi.ifn_corrections (id, old_name, new_name, in_col)
+
+WITH      truncate,
+          skip header = 1,
+          fields terminated by ',',
+          fields optionally enclosed by '"',
+          fields escaped by double-quote
+
+SET       client_encoding to 'latin1',
+          work_mem to '16MB', 
+          maintenance_work_mem to '512MB',
+          search_path TO 'fia',
+          role TO 'ddl_admin',
+          standard_conforming_strings to 'on'
+
+BEFORE LOAD DO
+    $$ drop table if exists cnfi.ifn_corrections; $$,
+    $$ create table cnfi.ifn_corrections (
+       id integer, 
+       old_name text, 
+       new_name text, 
+       in_col boolean);
+    $$;

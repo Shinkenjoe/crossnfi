@@ -1,0 +1,381 @@
+id, scientfic_name, valid_region, source, tree
+001, Heberdenia bahamensis, , INF4_MFE25, ARB
+007, Acacia, , INF4_MFE25, ARB
+008, Phillyrea latifolia, , INF4_MFE25, ARB
+011, Ailanthus altissima, , INF4_MFE25, ARB
+012, Malus sylvestris, , INF4_MFE25, ARB
+013, Celtis australis, , INF4_MFE25, ARB
+014, Taxus baccata, , INF4_MFE25, ARB
+015, Crataegus, , INF4_MFE25, ARB
+016, Pyrus, , INF4_MFE25, ARB
+017, Cedrus atlantica, , INF4_MFE25, ARB
+018, Chamaecyparis lawsoniana, , INF4_MFE25, ARB
+019, Otras coníferas, , INF4_MFE25, ARB
+021, Pinus sylvestris, , INF4_MFE25, ARB
+022, Pinus uncinata, , INF4_MFE25, ARB
+023, Pinus pinea, , INF4_MFE25, ARB
+024, Pinus halepensis, , INF4_MFE25, ARB
+025, Pinus nigra, , INF4_MFE25, ARB
+026, Pinus pinaster, , INF4_MFE25, ARB
+027, Pinus canariensis, , INF4_MFE25, ARB
+028, Pinus radiata, , INF4_MFE25, ARB
+029, Otros pinos, , INF4_MFE25, ARB
+031, Abies alba, , INF4_MFE25, ARB
+032, Abies pinsapo, , INF4_MFE25, ARB
+033, Picea abies, , INF4_MFE25, ARB
+034, Pseudotsuga menziesii, , INF4_MFE25, ARB
+035, Larix, , INF4_MFE25, ARB
+036, Cupressus sempervirens, , INF4_MFE25, ARB
+037, Juniperus communis, , INF4_MFE25, ARB
+038, Juniperus thurifera, , INF4_MFE25, ARB
+039, Juniperus phoenicea, , INF4_MFE25, ARB
+041, Quercus robur, , INF4_MFE25, ARB
+042, Quercus petraea, , INF4_MFE25, ARB
+043, Quercus pyrenaica, , INF4_MFE25, ARB
+044, Quercus faginea, , INF4_MFE25, ARB
+045, Quercus ilex ssp. ballota, , MFE25, ARB
+046, Quercus suber, , INF4_MFE25, ARB
+047, Quercus canariensis, , INF4_MFE25, ARB
+048, Quercus rubra, , INF4_MFE25, ARB
+049, Otros quercus, , INF4_MFE25, ARB
+051, Populus alba, , INF4_MFE25, ARB
+052, Populus tremula, , INF4_MFE25, ARB
+053, Tamarix, , INF4_MFE25, ARB
+054, Alnus glutinosa, , INF4_MFE25, ARB
+055, Fraxinus angustifolia , , INF4_MFE25, ARB
+056, Ulmus minor, , INF4_MFE25, ARB
+057, Salix, , INF4_MFE25, ARB
+058, Populus nigra, , INF4_MFE25, ARB
+059, Otros árboles ripícolas, , INF4_MFE25, ARB
+061, Eucalyptus globulus, , INF4_MFE25, ARB
+062, Eucalyptus camaldulensis, , INF4_MFE25, ARB
+063, Otros eucaliptos, , INF4_MFE25, ARB
+064, Eucalyptus nitens, , INF4_MFE25, ARB
+065, Ilex aquifolium, , INF4_MFE25, ARB
+066, Olea europaea, , INF4_MFE25, ARB
+067, Ceratonia siliqua, , INF4_MFE25, ARB
+068, Arbutus unedo, , INF4_MFE25, ARB
+069, Phoenix, , INF4_MFE25, ARB
+071, Fagus sylvatica, , INF4_MFE25, ARB
+072, Castanea sativa, , INF4_MFE25, ARB
+073, Betula, , INF4_MFE25, ARB
+074, Corylus avellana, , INF4_MFE25, ARB
+075, Juglans regia, , INF4_MFE25, ARB
+076, Acer campestre, , INF4_MFE25, ARB
+077, Tilia, , INF4_MFE25, ARB
+078, Sorbus, , INF4_MFE25, ARB
+079, Platanus hispanica, , INF4_MFE25, ARB
+081, Myrica faya, , INF4_MFE25, ARB
+082, Ilex canariensis, , INF4_MFE25, ARB
+083, Erica arborea, , INF4_MFE25, ARB (Canarias)
+084, Persea indica, , INF4_MFE25, ARB
+085, Sideroxylon marmulano, , INF4_MFE25, ARB
+086, Picconia excelsa, , INF4_MFE25, ARB
+087, Ocotea phoetens, , INF4_MFE25, ARB
+088, Apollonias barbujana, , INF4_MFE25, ARB
+089, Otras laurisilvas, , INF4_MFE25, ARB
+092, Robinia pseudoacacia, , INF4_MFE25, ARB
+094, Laurus nobilis, , INF4_MFE25, ARB
+095, Prunus, , INF4_MFE25, ARB
+096, Rhus coriaria, , INF4_MFE25, ARB
+097, Sambucus nigra, , INF4_MFE25, ARB
+098, Carpinus betulus, , INF4_MFE25, ARB
+099, Otras frondosas, , INF4_MFE25, ARB
+207, Acacia melanoxylon, , INF4_MFE25, ARB
+215, Crataegus monogyna , , INF4_MFE25, ARB
+217, Cedrus deodara, , INF4_MFE25, ARB
+219, Tetraclinis articulata , , INF4_MFE25, ARB
+235, Larix decidua, , INF4_MFE25, ARB
+236, Cupressus arizonica, , INF4_MFE25, ARB
+237, Juniperus oxycedrus, , INF4_MFE25, ARB
+238, Juniperus turbinata, , INF4_MFE25, ARB
+243, Quercus pubescens, , INF4_MFE25, ARB
+244, Quercus lusitanica, , INF4_MFE25, ARB
+245, Quercus ilex ssp. ilex, , INF4, ARB
+253, Tamarix canariensis, , INF4_MFE25, ARB
+255, Fraxinus excelsior, , INF4_MFE25, ARB
+256, Ulmus glabra, , INF4_MFE25, ARB
+257, Salix alba, , INF4_MFE25, ARB
+258, Populus x canadensis , , INF4_MFE25, ARB
+264, Eucalyptus viminalis , , INF4_MFE25, ARB
+268, Arbutus canariensis, , INF4_MFE25, ARB
+273, Betula alba, , INF4_MFE25, ARB
+275, Juglans nigra, , INF4_MFE25, ARB
+276, Acer monspessulanum, , INF4_MFE25, ARB
+277, Tilia cordata, , INF4_MFE25, ARB
+278, Sorbus aria, , INF4_MFE25, ARB
+279, Platanus orientalis, , INF4_MFE25, ARB
+281, Myrica rivas-martinezii, , INF4_MFE25, ARB
+282, Ilex platyphylla, , INF4_MFE25, ARB
+283, Erica scoparia, , INF4_MFE25, ARB (Canarias)
+289, Pleiomeris canariensis, , INF4_MFE25, ARB
+292, Sophora japonica, , INF4_MFE25, ARB
+293, Pistacia atlantica, , INF4_MFE25, ARB
+294, Laurus azorica, , INF4_MFE25, ARB
+299, Ficus carica, , INF4_MFE25, ARB
+307, Acacia dealbata, , INF4_MFE25, ARB
+315, Crataegus laevigata, , INF4_MFE25, ARB
+317, Cedrus libani, , INF4_MFE25, ARB
+319, Thuja, , INF4_MFE25, ARB
+335, Larix leptolepis, , INF4_MFE25, ARB
+336, Cupressus lusitanica, , INF4_MFE25, ARB
+337, Juniperus cedrus, , INF4_MFE25, ARB
+344, Quercus alpestris, , INF4_MFE25, ARB
+355, Fraxinus ornus, , INF4_MFE25, ARB
+356, Ulmus pumila, , INF4_MFE25, ARB
+357, Salix atrocinerea, , INF4_MFE25, ARB
+364, Eucalyptus gomphocephalus, , INF4_MFE25, ARB
+373, Betula pendula, , INF4_MFE25, ARB
+376, Acer negundo, , INF4_MFE25, ARB
+377, Tilia platyphyllos, , INF4_MFE25, ARB
+378, Sorbus aucuparia, , INF4_MFE25, ARB
+389, Rhamnus glandulosa , , INF4_MFE25, ARB
+392, Gleditsia triacanthos , , INF4_MFE25, ARB
+395, Prunus avium, , INF4_MFE25, ARB
+399, Morus, , INF4_MFE25, ARB
+415, Crataegus laciniata, , INF4_MFE25, ARB
+435, Larix x eurolepis, , INF4_MFE25, ARB
+436, Cupressus macrocarpa, , INF4_MFE25, ARB
+455, Fraxinus, , INF4_MFE25, ARB
+456, Ulmus, , INF4_MFE25, ARB
+457, Salix babylonica, , INF4_MFE25, ARB
+464, Eucalyptus robusta, , INF4_MFE25, ARB
+469, Phoenix canariensis, , INF4_MFE25, ARB
+476, Acer opalus, , INF4_MFE25, ARB
+478, Sorbus domestica, , INF4_MFE25, ARB
+489, Visnea mocanera, , INF4_MFE25, ARB
+495, Prunus lusitanica, , INF4_MFE25, ARB
+499, Morus alba, , INF4_MFE25, ARB
+515, Crataegus azarolus, , INF4_MFE25, ARB
+557, Salix cantabrica, , INF4_MFE25, ARB
+569, Dracaena draco, , INF4_MFE25, ARB
+576, Acer pseudoplatanus , , INF4_MFE25, ARB
+578, Sorbus torminalis, , INF4_MFE25, ARB
+595, Prunus padus, , INF4_MFE25, ARB
+599, Morus nigra, , INF4_MFE25, ARB
+657, Salix caprea, , INF4_MFE25, ARB
+676, Acer platanoides, , INF4_MFE25, ARB
+678, Sorbus latifolia, , INF4_MFE25, ARB
+757, Salix elaeagnos, , INF4_MFE25, ARB
+776, Acer, , INF4_MFE25, ARB
+778, Sorbus chamaemespilus, , INF4_MFE25, ARB
+857, Salix fragilis, , INF4_MFE25, ARB
+858, Salix canariensis, , INF4_MFE25, ARB
+957, Salix purpurea, , INF4_MFE25, ARB
+0101, Cistus, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0102, Erica, Nacional, IFN4_MFE25, MATO
+0103, Otras papilionoideas altas, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0104, Otras papilionoideas bajas, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0105, Quercus coccifera, Nacional, IFN4_MFE25, MATO
+0106, Calluna vulgaris, Nacional, IFN4_MFE25, MATO
+0107, Arctostaphylos uva-ursi, Nacional, IFN4_MFE25, MATO
+0109, Lavandula, Nacional, IFN4_MFE25, MATO
+0110, Daphne, Nacional, IFN4_MFE25, MATO
+0111, Pistacia lentiscus, Nacional, IFN4_MFE25, MATO
+0112, Ligustrum vulgare, Nacional, IFN4_MFE25, MATO
+0113, Phillyrea angustifolia, Nacional, IFN4_MFE25, MATO
+0114, Rosmarinus officinalis, Nacional, IFN4_MFE25, MATO
+0115, Viburnum, Nacional, IFN4_MFE25, MATO
+0116, Berberis vulgaris, Nacional, IFN4_MFE25, MATO
+0117, Halimium, Nacional, IFN4_MFE25, MATO
+0118, Cotoneaster, Nacional, IFN4_MFE25, MATO
+0119, Rosa, Nacional, IFN4_MFE25, MATO
+0120, Daboecia cantabrica, Nacional, IFN4_MFE25, MATO
+0121, Rubus, Nacional, IFN4_MFE25, MATO
+0122, Rhamnus, Nacional, IFN4_MFE25, MATO
+0124, Bupleurum, Nacional, IFN4_MFE25, MATO
+0126, Artemisia, Nacional, IFN4_MFE25, MATO
+0127, Santolina rosmarinifolia, Nacional, IFN4_MFE25, MATO
+0128, Helichrysum stoechas, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0129, Thymus, Nacional, IFN4_MFE25, MATO
+0130, Ruscus aculeatus, Nacional, IFN4_MFE25, MATO
+0131, Ribes, Nacional, IFN4_MFE25, MATO
+0132, Clematis, Nacional, IFN4_MFE25, MATO
+0133, Atriplex, Nacional, IFN4_MFE25, MATO
+0134, Spiraea, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0135, Osyris, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0136, Chamaespartium tridentatum, Nacional, IFN4_MFE25, MATO
+0137, Vaccinium myrtillus, Nacional, IFN4_MFE25, MATO
+0138, Asparagus, Nacional, IFN4_MFE25, MATO
+0139, Coriaria myrtifolia, Nacional, IFN4_MFE25, MATO
+0140, Globularia alypum, Nacional, IFN4_MFE25, MATO
+0141, Hedera helix, Nacional, IFN4_MFE25, MATO
+0142, Helianthemum, Nacional, IFN4_MFE25, MATO
+0143, Jasminum fruticans, Nacional, IFN4_MFE25, MATO
+0144, Lonicera, Nacional, IFN4_MFE25, MATO
+0145, Medicago arborea, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0146, Nerium oleander, Nacional, IFN4_MFE25, MATO
+0148, Prunus mahaleb, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0149, Smilax aspera, Nacional, IFN4_MFE25, MATO
+0151, Thymelaea, Nacional, IFN4_MFE25, MATO
+0152, Coronilla emerus, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0153, Cytisophyllum sessilifolium, Nacional, IFN4_MFE25, MATO
+0154, Dorycnium pentaphyllum, Nacional, IFN4_MFE25, MATO
+0155, Genista, Nacional, IFN4_MFE25, MATO
+0156, Ononis tridentata, Nacional, IFN4_MFE25, MATO
+0157, Ulex parviflorus, Nacional, IFN4_MFE25, MATO
+0161, Echium, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0162, Euphorbia, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0165, Teline, Nacional, IFN4_MFE25, MATO
+0167, Cytisus arboreus, Nacional, IFN4_MFE25, MATO
+0169, Aphyllanthes monspeliensis, Nacional, IFN4_MFE25, MATO
+0171, Phlomis, Nacional, IFN4_MFE25, MATO
+0173, Ephedra, Nacional, IFN4_MFE25, MATO
+0174, Vitis vinifera, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0177, Echinospartum, Nacional, IFN4_MFE25, MATO
+0179, Teucrium, Nacional, IFN4_MFE25, MATO
+0180, Sideritis, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0181, Securinega tinctoria, Nacional, IFN4_MFE25, MATO
+0182, Lithodora, Nacional, IFN4_MFE25, MATO
+0186, Salsola, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0200, Amelanchier ovalis, Nacional, IFN4_MFE25, MATO
+0300, Frangula alnus, Nacional, IFN4_MFE25, MATO
+0400, Rhamnus alaternus, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+0500, Euonymus europaeus, Nacional, IFN4_MFE25, MATO
+0600, Myrtus communis, Nacional, IFN4_MFE25, MATO
+0900, Cornus sanguinea, Nacional, IFN4_MFE25, MATO
+1095, Prunus mahaleb, Nacional, IFN4_MFE25, MATO
+1101, Cistus ladanifer, Nacional, IFN4_MFE25, MATO
+1102, Erica arborea, Nacional sin Canarias, IFN4_MFE25, MATO
+1103, Ulex, Nacional, IFN4_MFE25, MATO
+1104, Erinacea, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+1109, Lavandula latifolia, Nacional, IFN4_MFE25, MATO
+1110, Daphne gnidium, Nacional, IFN4_MFE25, MATO
+1117, Halimium halimifolium, Nacional, IFN4_MFE25, MATO
+1121, Rubus caesius, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+1122, Rhamnus lycioides, Nacional, IFN4_MFE25, MATO
+1124, Bupleurum fruticosum , Nacional, IFN4_MFE25, MATO
+1127, Santolina, Nacional, IFN4_MFE25, MATO
+1129, Thymus mastichina, Nacional, IFN4_MFE25, MATO
+1131, Ribes alpinum, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+1132, Clematis flammula, Nacional, IFN4_MFE25, MATO
+1134, Spiraea hypericifolia, Nacional, IFN4_MFE25, MATO
+1135, Osyris alba, Nacional, IFN4_MFE25, MATO
+1137, Vaccinium, Nacional, IFN4_MFE25, MATO
+1138, Asparagus acutifolius, Nacional, IFN4_MFE25, MATO
+1139, Juniperus sabina, Nacional, IFN4_MFE25, MATO
+1144, Lonicera etrusca, Nacional, IFN4_MFE25, MATO
+1154, Dorycnium hirsutum, Nacional, IFN4_MFE25, MATO
+1156, Genista hirsuta, Nacional, IFN4_MFE25, MATO
+1163, Adenocarpus decorticans, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+1165, Retama sphaerocarpa, Nacional, IFN4_MFE25, MATO
+1166, Erinacea anthyllis, Nacional, IFN4_MFE25, MATO
+1167, Cytisus scoparius, Nacional, IFN4_MFE25, MATO
+1170, Vella spinosa, Nacional, IFN4_MFE25, MATO
+1171, Phlomis lychnitis, Nacional, IFN4_MFE25, MATO
+1179, Teucrium fruticans, Nacional, IFN4_MFE25, MATO
+1189, Cytisus striatus, Nacional, IFN4_MFE25, MATO
+1190, Cytisus villosus, Nacional, IFN4_MFE25, MATO
+1202, Erica tetralix, Nacional, IFN4_MFE25, MATO
+1255, Genista anglica, Nacional, IFN4_MFE25, MATO
+1355, Genista cinerascens, Nacional, IFN4_MFE25, MATO
+1455, Genista falcata, Nacional, IFN4_MFE25, MATO
+1555, Genista florida, Nacional, IFN4_MFE25, MATO
+1655, Genista hispanica, Nacional, IFN4_MFE25, MATO
+1704, Emerus major, "Provincia de Gerona/Girona", IFN4_MFE25, MATO
+1706, Medicago arborea, "Provincia de Gerona/Girona", IFN4_MFE25, MATO
+1707, Paliurus spina-christi, "Provincia de Gerona/Girona", IFN4_MFE25, MATO
+1708, Pyracantha coccinea, "Provincia de Gerona/Girona", IFN4_MFE25, MATO
+1709, Rhododendron ferrugineum, "Provincia de Gerona/Girona", IFN4_MFE25, MATO
+1710, Teline linifolia, "Provincia de Gerona/Girona", IFN4_MFE25, MATO
+1755, Genista hystrix, Nacional, IFN4_MFE25, MATO
+2101, Cistus populifolius, Nacional, IFN4_MFE25, MATO
+2102, Erica australis, Nacional, IFN4_MFE25, MATO
+2103, Adenocarpus, Nacional, IFN4_MFE25, MATO
+2104, Calicotome spinosa, Nacional, IFN4_MFE25, MATO
+2105, Calicotome, Nacional, IFN4_MFE25, MATO
+2109, Lavandula stoechas, Nacional, IFN4_MFE25, MATO
+2110, Daphne laureola, Nacional, IFN4_MFE25, MATO
+2111, Cistus psilosepalus, Nacional, IFN4_MFE25, MATO
+2115, Viburnum tinus, Nacional, IFN4_MFE25, MATO
+2121, Rubus idaeus, Nacional, IFN4_MFE25, MATO
+2122, Rhamnus saxatilis, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+2124, Bupleurum fruticescens, Nacional, IFN4_MFE25, MATO
+2127, Santolina chamecyparissus, Nacional, IFN4_MFE25, MATO
+2128, Helichrysum, Nacional, IFN4_MFE25, MATO
+2131, Ribes rubrum, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+2132, Clematis vitalba, Nacional, IFN4_MFE25, MATO
+2135, Osyris quadripartita, Nacional, IFN4_MFE25, MATO
+2138, Asparagus albus, Nacional, IFN4_MFE25, MATO
+2144, Lonicera implexa, Nacional, IFN4_MFE25, MATO
+2152, Coronilla minima, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+2156, Genista triacanthos, Nacional, IFN4_MFE25, MATO
+2164, Ulex baeticus, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+2165, Retama monosperma, Nacional, IFN4_MFE25, MATO
+2167, Cytisus cantabricus, Nacional, IFN4_MFE25, MATO
+2171, Phlomis purpurea, Nacional, IFN4_MFE25, MATO
+2502, Cotoneaster integerrimus, "Provincia de Lérida/Lleida", IFN4_MFE25, MATO
+2505, Echinospartum horridum, "Provincia de Lérida/Lleida", IFN4_MFE25, MATO
+2506, Emerus major, "Provincia de Lérida/Lleida", IFN4_MFE25, MATO
+2507, Lonicera pyrenaica, "Provincia de Lérida/Lleida", IFN4_MFE25, MATO
+2509, Rhododendron ferrugineum, "Provincia de Lérida/Lleida", IFN4_MFE25, MATO
+2910, Buxus balearica, "Comunidad autónoma de Murcia", IFN4_MFE25, MATO
+2950, Prunus spinosa, Nacional, IFN4_MFE25, MATO
+2970, Sambucus racemosa, Nacional, IFN4_MFE25, MATO
+3101, Cistus albidus, Nacional, IFN4_MFE25, MATO
+3102, Erica vagans, Nacional, IFN4_MFE25, MATO
+3103, Spartium, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+3104, Calicotome villosa, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+3109, Lavandula lanata, Nacional, IFN4_MFE25, MATO
+3110, Daphne mezereum, Nacional, IFN4_MFE25, MATO
+3115, Viburnum lantana, Nacional, IFN4_MFE25, MATO
+3117, Halimium lasianthum, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+3121, Rubus ulmifolius, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+3122, Rhamnus alpinus, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+3144, Lonicera periclymenum, Nacional, IFN4_MFE25, MATO
+3152, Coronilla juncea, Nacional, IFN4_MFE25, MATO
+3155, Genista scorpius, Nacional, IFN4_MFE25, MATO
+3163, Adenocarpus telonensis, Nacional, IFN4_MFE25, MATO
+3164, Ulex minor, Nacional, IFN4_MFE25, MATO
+3167, Cytisus multiflorus, Nacional, IFN4_MFE25, MATO
+3690, Chamaerops humilis, Nacional, IFN4_MFE25, MATO
+3700, Juniperus communisalpina, Nacional, IFN4_MFE25, MATO
+4101, Cistus clusii, Nacional, IFN4_MFE25, MATO
+4102, Erica multiflora, Nacional, IFN4_MFE25, MATO
+4103, Retama, Nacional, IFN4_MFE25, MATO
+4104, Cytisus, Nacional, IFN4_MFE25, MATO
+4109, Lavandula pedunculata, Nacional, IFN4_MFE25, MATO
+4115, Viburnum opulus, Nacional, IFN4_MFE25, MATO
+4117, Halimium atripicifolium, Nacional, IFN4_MFE25, MATO
+4122, Rhamnus oleoides, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+4144, Lonicera pyrenaica, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+4156, Genista tridentata, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+4167, Cytisus oromediterraneus, Nacional, IFN4_MFE25, MATO
+5101, Cistus monspeliensis, Nacional, IFN4_MFE25, MATO
+5102, Erica cinerea, Nacional, IFN4_MFE25, MATO
+5103, Sarothamnus vulgaris, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+5104, Coronilla, Nacional, IFN4_MFE25, MATO
+5117, Halimium ocymoides, Nacional, IFN4_MFE25, MATO
+5144, Lonicera xylosteum, Nacional, IFN4_MFE25, MATO
+5155, Genista balansae, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+6101, Cistus salvifolius, Nacional, IFN4_MFE25, MATO
+6102, Erica scoparia, Nacional sin Canarias, IFN4_MFE25, MATO
+6103, Ulex europaeus, Nacional, IFN4_MFE25, MATO
+6104, Astragalus, Nacional, IFN4_MFE25, MATO
+6117, Halimium umbellatum , Nacional, IFN4_MFE25, MATO
+6122, Rhamnus alaternus, Nacional, IFN4_MFE25, MATO
+7101, Cistus crispus, Nacional, IFN4_MFE25, MATO
+7102, Erica umbellata, Nacional, IFN4_MFE25, MATO
+7103, Colutea arborescens, Nacional, IFN4_MFE25, MATO
+7104, Dorycnium, Nacional, IFN4_MFE25, MATO
+7155, Genista umbellata, Nacional, IFN4_MFE25, MATO
+8005, Emerus major, "Provincia de Barcelona", IFN4_MFE25, MATO
+8007, Medicago arborea, "Provincia de Barcelona", IFN4_MFE25, MATO
+8010, Rhododendron ferrugineum, "Provincia de Barcelona", IFN4_MFE25, MATO
+8101, Cistus laurifolius, Nacional, IFN4_MFE25, MATO
+8102, Erica ciliaris, Nacional, IFN4_MFE25, MATO
+8103, Sarothamnus scoparius, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+8104, Ononis, Nacional, IFN4_MFE25, MATO
+8155, Genista cinerea, Nacional, IFN4_MFE25, MATO
+9006, Echinospartum horridum, "Provincia de Taragona", IFN4_MFE25, MATO
+9071, Buxus balearica, "Comunidad autónoma de Islas Baleares/Illes Balears", IFN4_MFE25, MATO
+9100, Buxus sempervirens, Nacional, IFN4_MFE25, MATO
+9102, Erica erigena, Nacional, IFN4_MFE25, MATO
+9103, Spartium junceum, Nacional, IFN4_MFE25, MATO
+9104, Genistella, "C.C.A.A. de Navarra, Galicia, Asturias y Cantabria", IFN4_MFE25, MATO
+9262, Linum suffruticosum, "Comunidad autónoma de La Rioja", IFN4_MFE25, MATO
+9264, Salvia lavandulifolia, "Comunidad autónoma de La Rioja", IFN4_MFE25, MATO
+9282, Echinospartum barnadesii, "Comunidad autónoma de Madrid", IFN4_MFE25, MATO
+9284, Linum suffruticosum, "Comunidad autónoma de Madrid", IFN4_MFE25, MATO
+9300, Pistacia terebinthus, Nacional, IFN4_MFE25, MATO
+9914, Teline monspessulana, Nacional, IFN4_MFE25, MATO

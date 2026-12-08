@@ -1,0 +1,10 @@
+// uncomment the database line and fill out the secrets to enable the utils to work, 
+// if secrets should'nt be kept as plain textfile on the system : 
+// overwrite after use with 'cnfi_configuration_original.json' in the same folder
+
+{ 
+    //"database" : "DBNAME",          // postgres database name
+    "user" : "USERNAME",              // postgres user name
+    "password" : "PASSWORD",          // password of postgres user
+    "data_folder" : "DATAFOLDER"      // data folder eg, for catalogue of life data
+}

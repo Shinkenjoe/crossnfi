@@ -1,0 +1,166 @@
+001, Heberdenia bahamensis, , INF4_MFE25, ARB
+007, Acacia, , INF4_MFE25, ARB
+008, Phillyrea latifolia, , INF4_MFE25, ARB
+011, Ailanthus altissima, , INF4_MFE25, ARB
+012, Malus sylvestris, , INF4_MFE25, ARB
+013, Celtis australis, , INF4_MFE25, ARB
+014, Taxus baccata, , INF4_MFE25, ARB
+015, Crataegus, , INF4_MFE25, ARB
+016, Pyrus, , INF4_MFE25, ARB
+017, Cedrus atlantica, , INF4_MFE25, ARB
+018, Chamaecyparis lawsoniana, , INF4_MFE25, ARB
+019, Otras coníferas, , INF4_MFE25, ARB
+021, Pinus sylvestris, , INF4_MFE25, ARB
+022, Pinus uncinata, , INF4_MFE25, ARB
+023, Pinus pinea, , INF4_MFE25, ARB
+024, Pinus halepensis, , INF4_MFE25, ARB
+025, Pinus nigra, , INF4_MFE25, ARB
+026, Pinus pinaster, , INF4_MFE25, ARB
+027, Pinus canariensis, , INF4_MFE25, ARB
+028, Pinus radiata, , INF4_MFE25, ARB
+029, Otros pinos, , INF4_MFE25, ARB
+031, Abies alba, , INF4_MFE25, ARB
+032, Abies pinsapo, , INF4_MFE25, ARB
+033, Picea abies, , INF4_MFE25, ARB
+034, Pseudotsuga menziesii, , INF4_MFE25, ARB
+035, Larix, , INF4_MFE25, ARB
+036, Cupressus sempervirens, , INF4_MFE25, ARB
+037, Juniperus communis, , INF4_MFE25, ARB
+038, Juniperus thurifera, , INF4_MFE25, ARB
+039, Juniperus phoenicea, , INF4_MFE25, ARB
+041, Quercus robur, , INF4_MFE25, ARB
+042, Quercus petraea, , INF4_MFE25, ARB
+043, Quercus pyrenaica, , INF4_MFE25, ARB
+044, Quercus faginea, , INF4_MFE25, ARB
+045, Quercus ilex ssp. ballota, , MFE25, ARB
+046, Quercus suber, , INF4_MFE25, ARB
+047, Quercus canariensis, , INF4_MFE25, ARB
+048, Quercus rubra, , INF4_MFE25, ARB
+049, Otros quercus, , INF4_MFE25, ARB
+051, Populus alba, , INF4_MFE25, ARB
+052, Populus tremula, , INF4_MFE25, ARB
+053, Tamarix, , INF4_MFE25, ARB
+054, Alnus glutinosa, , INF4_MFE25, ARB
+055, Fraxinus angustifolia , , INF4_MFE25, ARB
+056, Ulmus minor, , INF4_MFE25, ARB
+057, Salix, , INF4_MFE25, ARB
+058, Populus nigra, , INF4_MFE25, ARB
+059, Otros árboles ripícolas, , INF4_MFE25, ARB
+061, Eucalyptus globulus, , INF4_MFE25, ARB
+062, Eucalyptus camaldulensis, , INF4_MFE25, ARB
+063, Otros eucaliptos, , INF4_MFE25, ARB
+064, Eucalyptus nitens, , INF4_MFE25, ARB
+065, Ilex aquifolium, , INF4_MFE25, ARB
+066, Olea europaea, , INF4_MFE25, ARB
+067, Ceratonia siliqua, , INF4_MFE25, ARB
+068, Arbutus unedo, , INF4_MFE25, ARB
+069, Phoenix, , INF4_MFE25, ARB
+071, Fagus sylvatica, , INF4_MFE25, ARB
+072, Castanea sativa, , INF4_MFE25, ARB
+073, Betula, , INF4_MFE25, ARB
+074, Corylus avellana, , INF4_MFE25, ARB
+075, Juglans regia, , INF4_MFE25, ARB
+076, Acer campestre, , INF4_MFE25, ARB
+077, Tilia, , INF4_MFE25, ARB
+078, Sorbus, , INF4_MFE25, ARB
+079, Platanus hispanica, , INF4_MFE25, ARB
+081, Myrica faya, , INF4_MFE25, ARB
+082, Ilex canariensis, , INF4_MFE25, ARB
+083, Erica arborea, , INF4_MFE25, ARB (Canarias)
+084, Persea indica, , INF4_MFE25, ARB
+085, Sideroxylon marmulano, , INF4_MFE25, ARB
+086, Picconia excelsa, , INF4_MFE25, ARB
+087, Ocotea phoetens, , INF4_MFE25, ARB
+088, Apollonias barbujana, , INF4_MFE25, ARB
+089, Otras laurisilvas, , INF4_MFE25, ARB
+092, Robinia pseudoacacia, , INF4_MFE25, ARB
+094, Laurus nobilis, , INF4_MFE25, ARB
+095, Prunus, , INF4_MFE25, ARB
+096, Rhus coriaria, , INF4_MFE25, ARB
+097, Sambucus nigra, , INF4_MFE25, ARB
+098, Carpinus betulus, , INF4_MFE25, ARB
+099, Otras frondosas, , INF4_MFE25, ARB
+207, Acacia melanoxylon, , INF4_MFE25, ARB
+215, Crataegus monogyna , , INF4_MFE25, ARB
+217, Cedrus deodara, , INF4_MFE25, ARB
+219, Tetraclinis articulata , , INF4_MFE25, ARB
+235, Larix decidua, , INF4_MFE25, ARB
+236, Cupressus arizonica, , INF4_MFE25, ARB
+237, Juniperus oxycedrus, , INF4_MFE25, ARB
+238, Juniperus turbinata, , INF4_MFE25, ARB
+243, Quercus pubescens, , INF4_MFE25, ARB
+244, Quercus lusitanica, , INF4_MFE25, ARB
+245, Quercus ilex ssp. ilex, , INF4, ARB
+253, Tamarix canariensis, , INF4_MFE25, ARB
+255, Fraxinus excelsior, , INF4_MFE25, ARB
+256, Ulmus glabra, , INF4_MFE25, ARB
+257, Salix alba, , INF4_MFE25, ARB
+258, Populus x canadensis , , INF4_MFE25, ARB
+264, Eucalyptus viminalis , , INF4_MFE25, ARB
+268, Arbutus canariensis, , INF4_MFE25, ARB
+273, Betula alba, , INF4_MFE25, ARB
+275, Juglans nigra, , INF4_MFE25, ARB
+276, Acer monspessulanum, , INF4_MFE25, ARB
+277, Tilia cordata, , INF4_MFE25, ARB
+278, Sorbus aria, , INF4_MFE25, ARB
+279, Platanus orientalis, , INF4_MFE25, ARB
+281, Myrica rivas-martinezii, , INF4_MFE25, ARB
+282, Ilex platyphylla, , INF4_MFE25, ARB
+283, Erica scoparia, , INF4_MFE25, ARB (Canarias)
+289, Pleiomeris canariensis, , INF4_MFE25, ARB
+292, Sophora japonica, , INF4_MFE25, ARB
+293, Pistacia atlantica, , INF4_MFE25, ARB
+294, Laurus azorica, , INF4_MFE25, ARB
+299, Ficus carica, , INF4_MFE25, ARB
+307, Acacia dealbata, , INF4_MFE25, ARB
+315, Crataegus laevigata, , INF4_MFE25, ARB
+317, Cedrus libani, , INF4_MFE25, ARB
+319, Thuja, , INF4_MFE25, ARB
+335, Larix leptolepis, , INF4_MFE25, ARB
+336, Cupressus lusitanica, , INF4_MFE25, ARB
+337, Juniperus cedrus, , INF4_MFE25, ARB
+344, Quercus alpestris, , INF4_MFE25, ARB
+355, Fraxinus ornus, , INF4_MFE25, ARB
+356, Ulmus pumila, , INF4_MFE25, ARB
+357, Salix atrocinerea, , INF4_MFE25, ARB
+364, Eucalyptus gomphocephalus, , INF4_MFE25, ARB
+373, Betula pendula, , INF4_MFE25, ARB
+376, Acer negundo, , INF4_MFE25, ARB
+377, Tilia platyphyllos, , INF4_MFE25, ARB
+378, Sorbus aucuparia, , INF4_MFE25, ARB
+389, Rhamnus glandulosa , , INF4_MFE25, ARB
+392, Gleditsia triacanthos , , INF4_MFE25, ARB
+395, Prunus avium, , INF4_MFE25, ARB
+399, Morus, , INF4_MFE25, ARB
+415, Crataegus laciniata, , INF4_MFE25, ARB
+435, Larix x eurolepis, , INF4_MFE25, ARB
+436, Cupressus macrocarpa, , INF4_MFE25, ARB
+455, Fraxinus, , INF4_MFE25, ARB
+456, Ulmus, , INF4_MFE25, ARB
+457, Salix babylonica, , INF4_MFE25, ARB
+464, Eucalyptus robusta, , INF4_MFE25, ARB
+469, Phoenix canariensis, , INF4_MFE25, ARB
+476, Acer opalus, , INF4_MFE25, ARB
+478, Sorbus domestica, , INF4_MFE25, ARB
+489, Visnea mocanera, , INF4_MFE25, ARB
+495, Prunus lusitanica, , INF4_MFE25, ARB
+499, Morus alba, , INF4_MFE25, ARB
+515, Crataegus azarolus, , INF4_MFE25, ARB
+557, Salix cantabrica, , INF4_MFE25, ARB
+569, Dracaena draco, , INF4_MFE25, ARB
+576, Acer pseudoplatanus , , INF4_MFE25, ARB
+578, Sorbus torminalis, , INF4_MFE25, ARB
+595, Prunus padus, , INF4_MFE25, ARB
+599, Morus nigra, , INF4_MFE25, ARB
+657, Salix caprea, , INF4_MFE25, ARB
+676, Acer platanoides, , INF4_MFE25, ARB
+678, Sorbus latifolia, , INF4_MFE25, ARB
+757, Salix elaeagnos, , INF4_MFE25, ARB
+776, Acer, , INF4_MFE25, ARB
+778, Sorbus chamaemespilus, , INF4_MFE25, ARB
+857, Salix fragilis, , INF4_MFE25, ARB
+858, Salix canariensis, , INF4_MFE25, ARB
+957, Salix purpurea, , INF4_MFE25, ARB
+
+
+

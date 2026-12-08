@@ -1,0 +1,34 @@
+LOAD CSV
+     FROM '~/comp/thesis/data/col/VernacularName.tsv' (id, sourceID, name, transliteration, language, preferred, country, area, sex, referenceID, remarks, modified, modifiedBy, merged)
+     INTO postgresql:///crossnfi?cnfi.col_vernacular_names (id, sourceID, name, transliteration, language, preferred, country, area, sex, referenceID, remarks, modified, modifiedBy, merged)
+
+WITH      truncate,
+          skip header = 1,
+          fields terminated by '\t',
+          fields not enclosed
+
+SET       client_encoding to 'latin1',
+          work_mem to '16MB', 
+          maintenance_work_mem to '512MB',
+          search_path TO 'fia',
+          role TO 'ddl_admin',
+          standard_conforming_strings to 'on'
+
+BEFORE LOAD DO
+    $$ drop table if exists cnfi.col_vernacular_names cascade; $$,
+    $$ create table cnfi.col_vernacular_names (
+    id	text, 
+    sourceID integer, 
+    name text, 
+    transliteration text, 
+    language text, 
+    preferred text, 
+    country text, 
+    area text, 
+    sex text, 
+    referenceID text, 
+    remarks text, 
+    modified text, 
+    modifiedBy text, 
+    merged boolean )
+  $$;

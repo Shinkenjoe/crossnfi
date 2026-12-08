@@ -34,8 +34,8 @@ target		d:TemplateCluster/fia/{statecd}_{unitcd}_{countycd}_{template} a :Templa
 source		SELECT * FROM fia.plot ;
 
 mappingId	bwi-tree
-target		d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} a :Tree ; :describedBy :bwi . 
-source		select p.cluster_name, p.plot_name, t.tree_number,
+target		d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :Tree ; :describedBy :bwi . 
+source		select p.cluster_name, p.plot_name, p.implementation, t.tree_number,
 			t.tree_species , t.dbh
 			from  inventory_archive.tree t
 			join inventory_archive.plot p
@@ -363,13 +363,13 @@ source		select * from fia.plot_subarea
 
 mappingId	bwi-forest-vegetation-timber-stand
 target		d:StandSizeClass/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} a :TimberStand ; :isStandSizeClassOf d:PlotSubForestVegetation/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} ; :inYear {inv_year} . 
-source		select p.cluster_name, p.plot_name, p.implementation, p.inv_year, p.stand_development_phase 
+source		select p.cluster_name, p.plot_name, p.implementation, p.inv_year, p.stand_development_phase
 			from inventory_archive.plot p
 			join inventory_archive.cluster c
 			on c.id = p.cluster_id
 			-- and stocked forest (5, 7, 25, 75)
 			where (p.forest_status in (5, 7, 25, 75) or p.land_use in (99))
-			and c.cluster_situation not in (1, 5) 
+			and c.cluster_situation not in (1, 5)
 			and p.stand_development_phase > 1
 
 mappingId	bwi-temporarily-nonstocked-forest
@@ -385,13 +385,168 @@ source		select p.cluster_name, p.plot_name, p.implementation, p.inv_year
 
 mappingId	bwi-forest-vegetation-young-stand
 target		d:StandSizeClass/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} a :YoungStand ; :isStandSizeClassOf d:PlotSubForestVegetation/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} ; :inYear {inv_year} . 
-source		select p.cluster_name, p.plot_name, p.implementation, p.inv_year, p.stand_development_phase 
+source		select p.cluster_name, p.plot_name, p.implementation, p.inv_year, p.stand_development_phase
 			from inventory_archive.plot p
 			join inventory_archive.cluster c
 			on c.id = p.cluster_id
 			-- and stocked forest (5, 7, 25, 75)
 			where (p.forest_status in (5, 7, 25, 75) or p.land_use in (99))
-			and c.cluster_situation not in (1, 5) 
+			and c.cluster_situation not in (1, 5)
 			and p.stand_development_phase = 1;
+
+mappingId	fia-tree
+target		d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a :Tree ; :describedBy :fia ; geo:sfWithin d:PlotMainArea/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp} . 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree
+			from fia.tree t;
+
+mappingId	fia-tree-vital-status-unknown
+target		d:VitalStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :UnknownVitalStatus ; :inYear {invyr} ; :isVitalStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where statuscd = 0 ;
+
+mappingId	fia-tree-vital-status-alive
+target		d:VitalStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :Alive ; :inYear {invyr} ; :isVitalStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where statuscd = 1 ;
+
+mappingId	fia-tree-vital-status-dead
+target		d:VitalStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :UnknownVitalStatus ; :inYear {invyr} ; :isVitalStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, id_use, invyr
+			from fia.tree
+			where statuscd in (2, 3) ;
+
+mappingId	fia-tree-sampling-status-criteria-changed-valid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :CriteriaChangeValid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (8)
+			and (statuscd = 1
+			or (statuscd = 2 and standing_dead_cd = 1));
+
+mappingId	fia-tree-sampling-status-ingrowth
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :Ingrowth ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (1, 2)
+			and (statuscd = 1
+			or (statuscd = 2 and standing_dead_cd = 1));
+
+mappingId	fia-tree-sampling-status-land-use-change-valid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :LandUseChangeValid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (9)
+			and (statuscd = 1
+			or (statuscd = 2 and standing_dead_cd = 1));
+
+mappingId	fia-tree-sampling-status-remeasured-tree
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :RemeasuredTree ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where (statuscd  = 1 and  reconcilecd is null )
+			or (statuscd = 2 and  reconcilecd is null
+			and standing_dead_cd = 1);
+
+mappingId	fia-tree-sampling-status-sampling-error-valid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :SamplingErrorValid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (3, 4, 7)
+			and (statuscd = 1
+			or (statuscd = 2 and standing_dead_cd = 1));
+
+mappingId	fia-tree-sampling-status-moved-valid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :MovedValid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (6)
+			and (statuscd = 1
+			or (statuscd = 2 and standing_dead_cd = 1));
+
+mappingId	fia-tree-sampling-status-shrank-or-moved-invalid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :ShrankOrMovedInvalid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (5, 6)
+			and statuscd = 0;
+
+mappingId	fia-tree-sampling-status-criteria-changed-invalid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :CriteriaChangeInvalid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (8)
+			and statuscd = 0;
+
+mappingId	fia-tree-sampling-status-land-use-change-invalid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :LandUseChangeInvalid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (9)
+			and statuscd = 0;
+
+mappingId	fia-tree-sampling-status-sampling-error-invalid
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :SamplingErrorInvalid ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where reconcilecd in (3, 4, 7)
+			and statuscd = 0;
+
+mappingId	fia-tree-sampling-status-discarded-tree
+target		d:TreeSamplingStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :DiscardedTree ; :inYear {invyr} ; :isTreeSamplingStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, invyr
+			from fia.tree
+			where statuscd in (2, 3) and standing_dead_cd = 0;
+
+mappingId	bwi-tree-sampling-status-new-sample-tree
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :NewSampleTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status = 0;
+
+mappingId	bwi-tree-sampling-status-remeasured-tree
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :RemeasuredTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status = 1;
+
+mappingId	bwi-tree-sampling-status-discarded-tree
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :DiscardedTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status in (2, 3, 4, 5, 6, 9, 12, 2002, 2007, 2008, 2012, 2017, 2022);
+
+mappingId	bwi-tree-sampling-status-invalid-tree
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :InvalidTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status in (7, 10, 1111)
+
+mappingId	bwi-tree-sampling-status-sampling-error-invalid
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :SamplingErrorInvalid ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status in (8, 11);
+
+mappingId	bwi-tree-sampling-status-criteria-changed-invalid
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :CriteriaChangeInvalid ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status = 6;
+
+mappingId	bwi-vital-status-dead
+target		d:VitalStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :Dead ; :inYear {inv_year} ; :isVitalStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status in (2, 3, 4, 5, 6, 9, 11, 12,
+			2002, 2007, 2008, 2012, 2017, 2022)
+			or damage_dead;
+
+mappingId	bwi-vital-status-alive
+target		d:VitalStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :Alive ; :inYear {inv_year} ; :isVitalStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
+source		select cluster_name, plot_name, tree_number, inv_year
+			from inventory_archive.tree
+			where tree_status in (0, 1, 6, 7, 8, 10) and not damage_dead;
 ]]
 

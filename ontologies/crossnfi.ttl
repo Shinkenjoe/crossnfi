@@ -59,13 +59,14 @@ skos:prefLabel rdf:type owl:AnnotationProperty ;
 #    Object Properties
 #################################################################
 
-###  http://qudt.org/schema/qudt/hasQuantitKind
-qudt:hasQuantitKind rdf:type owl:ObjectProperty ;
-                    rdfs:subPropertyOf owl:topObjectProperty ;
-                    rdfs:range qudt:QuantityKind ;
-                    skos:prefLabel "has Quantity Kind"@en ,
-                                   "hat Maß-Sorte"@de ,
-                                   "tiene tipo de cantidad"@es .
+###  http://qudt.org/schema/qudt/hasQuantityKind
+qudt:hasQuantityKind rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:range qudt:QuantityKind ;
+                     rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
+                     rdfs:label "has quantity kind"@en ,
+                                "hat Maß-Sorte"@de ,
+                                "tiene tipo de cantidad"@es .
 
 
 ###  http://qudt.org/schema/qudt/hasUnit
@@ -78,9 +79,20 @@ qudt:hasUnit rdf:type owl:ObjectProperty ;
     c) a reference to the unit of measure of a quantity (variable or constant) of interest.
 
 Systems of units may distinguish between base and derived units. Base units are the units which measure the base quantities for the corresponding system of quantities. The base units are used to define units for all other quantities as products of powers of the base units. Such units are called derived units for the system."""@en ;
-             skos:prefLabel "has unit"@en ,
-                            "hat Einheit"@de ,
-                            "tiene unidad"@es .
+             rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
+             rdfs:label "has unit"@en ,
+                        "hat Einheit"@de ,
+                        "tiene unidad"@es .
+
+
+###  http://qudt.org/schema/qudt/scalingOf
+qudt:scalingOf rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf owl:topObjectProperty ;
+               dcterms:description "This property relates a unit that is scaled to the base unit that its qudt:conversionMultiplier converts it to" ;
+               rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
+               rdfs:label "Skalierung von"@de ,
+                          "escala de"@es ,
+                          "scaling of"@en .
 
 
 ###  http://www.opengis.net/ont/geosparql#hasGeometry
@@ -100,6 +112,10 @@ geo:sfContains rdf:type owl:ObjectProperty ;
 ###  http://www.opengis.net/ont/geosparql#sfWithin
 geo:sfWithin rdf:type owl:ObjectProperty ;
              skos:note "2d-spatial parthood (location) in the sense of Keet, 2025, Ontology Engineering"@en .
+
+
+###  http://www.w3.org/2002/07/owl#topObjectProperty
+owl:topObjectProperty rdfs:range qudt:Unit .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#assignedByArea
@@ -139,7 +155,7 @@ geo:sfWithin rdf:type owl:ObjectProperty ;
 ###  https://www.easi.uni-bayreuth.de/crossnfi#classifies
 :classifies rdf:type owl:ObjectProperty ;
             rdfs:subPropertyOf :isQualityOf ;
-            owl:inverseOf :isClassifiedAs ;
+            owl:inverseOf :classifies ;
             rdfs:domain :Classification ;
             rdfs:isDefinedBy "https://www.easi.uni-bayreuth.de/crossnfi" ;
             skos:definition "connects a classfication instance to an entity that is classified as this classfication instance"@en ;
@@ -278,7 +294,7 @@ entities for which there is data to be found at a plot. These entities are sampl
                           owl:inverseOf :isClusterSamplingStatusOf ;
                           rdfs:domain :ClusterAreaSet ;
                           rdfs:range :ClusterAreaSetSamplingStatus ;
-                          skos:definition "relates a plot main area to its plot sampling status classification" ;
+                          skos:definition "relates a cluster area set to its plot sampling status classification"@en ;
                           skos:prefLabel "has cluster sampling status"@en ,
                                          "hat Cluster-Erfassungszustand"@de ,
                                          "tiene estado de muestreo de acopiamiento"@es .
@@ -389,6 +405,12 @@ entities for which there is data to be found at a plot. These entities are sampl
                               "tiene grupo de propietario"@es .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasPlantHabit
+:hasPlantHabit rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :hasQuality ;
+               skos:definition "relates a plant to its plant habit classification"@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasPlotAssigned
 :hasPlotAssigned rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf :contains ;
@@ -408,7 +430,7 @@ entities for which there is data to be found at a plot. These entities are sampl
                        rdfs:domain :PlotMainArea ;
                        rdfs:range :PlotAreaSamplingStatus ;
                        rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-                       skos:definition "relates a plot main area to its plot sampling status classification"@en ;
+                       skos:definition "relates a plot area to its plot sampling status classification"@en ;
                        skos:prefLabel "has plot sampling status"@en ,
                                       "hat Plot-Erfassungszustand"@de ,
                                       "tiene estado de muestreo de parcela"@es .
@@ -437,6 +459,18 @@ entities for which there is data to be found at a plot. These entities are sampl
                                       "tiene posición de referencia"@es ;
                       skos:note """For many features like most plot main areas or sample areas this is the central point of a circle, for other features like the German BWI 's cluster area set it is the northwest
 plot main area's reference position."""@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasSampleContent
+:hasSampleContent rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf :isClassifiedAs ;
+                  owl:inverseOf :isSampleContentOf ;
+                  rdfs:domain :Sample ;
+                  rdfs:range :SampleContent ;
+                  skos:prefLabel "has sample content"@en ,
+                                 "hat Probeninhalt"@de ,
+                                 "relates a sample to the classification of its content"@en ,
+                                 "tiene contenido de muestreo"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasScheduled
@@ -471,6 +505,30 @@ plot main area's reference position."""@en .
                    skos:prefLabel "has stand size class"@en ,
                                   "hat Dimensionsklasse"@en ,
                                   "tiene estado de diámetro"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasTreeSamplingStatus
+:hasTreeSamplingStatus rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf :isClassifiedAs ;
+                       owl:inverseOf :isTreeSamplingStatusOf ;
+                       rdfs:domain :Tree ;
+                       rdfs:range :TreeSamplingStatus ;
+                       skos:definition "has tree sampling status"@en ,
+                                       "hat Probezustand"@de ,
+                                       "relates a tree to one of its sampling status classification"@en ,
+                                       "tiene estado de muestreo"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasVitalStatus
+:hasVitalStatus rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :isClassifiedAs ;
+                owl:inverseOf :hasVitalStatus ;
+                rdfs:domain :Plant ;
+                rdfs:range :VitalStatus ;
+                skos:definition "relates a plant to one of its vital statuses"@en ;
+                skos:prefLabel "has vital status"@en ,
+                               "hat Vitalzustand"@de ,
+                               "tiene estado vital"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#implements
@@ -588,6 +646,17 @@ Range: a sample or data collections like a national forest inventory, a cluster 
                                            "ist Ort der Datenaufnahme von"@de .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#isPlantHabitOf
+:isPlantHabitOf rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :classifies ;
+                rdfs:domain :PlantClassification ;
+                rdfs:range :Plant ;
+                skos:definition "relates a plant habit  classification to a plant with the corresponding habit"@en ;
+                skos:prefLabel "es hábito de planta de"@es ,
+                               "is plant habit of"@en ,
+                               "ist Pflanzenwuchsform von"@de .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#isPlotSamplingStatusOf
 :isPlotSamplingStatusOf rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf :classifies ;
@@ -610,6 +679,17 @@ Range: a sample or data collections like a national forest inventory, a cluster 
                             "ist Qualität von"@de .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#isSampleContentOf
+:isSampleContentOf rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf :classifies ;
+                   rdfs:domain :SampleContent ;
+                   rdfs:range :Sample ;
+                   skos:definition "relates a  classification of sample content to a  sample having corresponding content"@en ;
+                   skos:prefLabel "es contenido de muestreo de"@es ,
+                                  "is sample content of"@en ,
+                                  "ist Probeninhalt von"@de .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#isStageFor
 :isStageFor rdf:type owl:ObjectProperty ;
             owl:inverseOf :takesPlaceIn ;
@@ -626,6 +706,28 @@ Range: a sample or data collections like a national forest inventory, a cluster 
                     rdfs:subPropertyOf :classifies ;
                     rdfs:domain :StandSizeClass ;
                     rdfs:range :PlotSubForestVegetation .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#isTreeSamplingStatusOf
+:isTreeSamplingStatusOf rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf :classifies ;
+                        rdfs:domain :TreeSamplingStatus ;
+                        rdfs:range :Tree ;
+                        skos:definition "relates a tree sampling status classification to a tree with the corresponding sampling status"@en ;
+                        skos:prefLabel "es estado de muestreo de"@es ,
+                                       "is tree sampling status of"@en ,
+                                       "ist Probestatus von"@de .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#isVitalStatusOf
+:isVitalStatusOf rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf :classifies ;
+                 rdfs:domain :VitalStatus ;
+                 rdfs:range :Plant ;
+                 skos:definition "relates a tree vital status classification to a tree with the corresponding vital status"@en ;
+                 skos:prefLabel "es estado vital de"@es ,
+                                "is vital status of"@en ,
+                                "ist Vitalstatus von"@de .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#satisfiesStratum
@@ -655,12 +757,21 @@ Range: a sample or data collections like a national forest inventory, a cluster 
 #    Data properties
 #################################################################
 
+###  http://qudt.org/schema/qudt/conversionMultiplier
+qudt:conversionMultiplier rdf:type owl:DatatypeProperty ;
+                          rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
+                          rdfs:label "conversion multiplier"@en ,
+                                     "factor de conversión"@es ,
+                                     "Umwandlungsfaktor" .
+
+
 ###  http://qudt.org/schema/qudt/value
 qudt:value rdf:type owl:DatatypeProperty ;
            dcterms:description "A property to relate an observable thing with a value expressed as a decimal"@en ;
-           skos:prefLabel "Wert"@de ,
-                          "valor"@es ,
-                          "value"@en .
+           rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
+           rdfs:label "Wert"@de ,
+                      "valor"@es ,
+                      "value"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#inYear
@@ -696,7 +807,7 @@ expressions. These quantity kind relationships are also discussed in dimensional
 as \"fundamental\" in this sense.</p>
 <p>A quantity is distinguished from a \"quantity kind\" in that the former carries a value and the latter is a type specifier.
 </p>""" ;
-              rdfs:isDefinedBy <http://qudt.org/3.5.3/schema/qudt> ;
+              rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
               skos:prefLabel "Maß"@de ,
                              "cantidad"@es .
 
@@ -704,7 +815,7 @@ as \"fundamental\" in this sense.</p>
 ###  http://qudt.org/schema/qudt/QuantityKind
 qudt:QuantityKind rdf:type owl:Class ;
                   dcterms:description "A Quantity Kind is any observable property that can be measured and quantified numerically. Familiar examples include physical properties such as length, mass, time, force, energy, power, electric charge, etc. Less familiar examples include currency, interest rate, price to earning ratio, and information capacity."@en ;
-                  rdfs:isDefinedBy <http://qudt.org/3.5.3/schema/qudt> ;
+                  rdfs:isDefinedBy <http://qudt.org/3.5.4/schema/qudt> ;
                   skos:broader "bfo: generally dependent entity"@en ;
                   skos:prefLabel "Maß-Sorte"@de ,
                                  "Quantity Kind"@en ,
@@ -776,6 +887,19 @@ Life is the capacity in matter, formed of one or more units called cells, for pr
                       "vivo"@es .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#Angiosperm
+:Angiosperm rdf:type owl:Class ;
+            rdfs:subClassOf :Plant ;
+            rdfs:isDefinedBy "Wikipedia" ;
+            rdfs:seeAlso <https://en.wikipedia.org/wiki/Flowering_plant> ;
+            skos:definition "Flowering plants are plants that bear flowers and fruits, and form the clade Angiospermae  or Magnoliophyta. The term angiosperm is derived from the Greek words ἀγγεῖον (angeion: 'container, vessel') and σπέρμα (sperma; 'seed'), meaning that the seeds are enclosed within a fruit."@en ;
+            skos:note "Fungiert als Ersatz für die Unterschedung zwischen 'Laubbaum' (angiosperm) und  'Nadelbaum' (gymnosperm)."@de ,
+                      "This is used as replacement for the distinction between 'hardwood' (angiosperm) and 'softwood' (gymnosperm)."@en ;
+            skos:prefLabel "Bedecktsamer"@de ,
+                           "angiosperma"@es ,
+                           "flowering plant"@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#AngleCount
 :AngleCount rdf:type owl:Class ;
             rdfs:subClassOf :Quantity ;
@@ -837,7 +961,7 @@ TODO: It would be better to integrate the count of a certain basal area factor a
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#AngleCountSample
 :AngleCountSample rdf:type owl:Class ;
-                  rdfs:subClassOf :SampleOfTreesOfMinDiameter ;
+                  rdfs:subClassOf :Sample ;
                   rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
                   skos:definition "A set of trees that is assigned to a central point by satisfying a certain diameter-distance requiremement. An Angle Count Sample is attributed by a basal area factor (BAF). A tree belongs to the Angle Count Sample, if and only if the relation of its diameter at breast height (in cm)  to its distance to the central point (in m) surpasses a minimum relation constant,  which corresponds to the basal area factor (eg. BAF 4 m² has the relation of ¹/₂₅)"@en ;
                   skos:note """Often the trees in the sample are not rerred to individually but just counted, most often distuished by species. A count is refered to by the property 'cnfi:hasCount' and notes the corresponding species. For some angle count samples though the individual trees are recorded.
@@ -920,13 +1044,22 @@ macroplot"""@en ;
                               "proceso biótico"@es .
 
 
-###  https://www.easi.uni-bayreuth.de/crossnfi#BroadleavedTree
-:BroadleavedTree rdf:type owl:Class ;
-                 rdfs:subClassOf :Tree ;
-                 rdfs:isDefinedBy "Wikipedia" ;
-                 rdfs:label "Laubbaum"@de ,
-                            "broadleaved tree"@en ;
-                 skos:definition "A broad-leaved tree is any tree within the diverse botanical group of angiosperms that has flat leaves and produces seeds inside of fruits."@en .
+###  https://www.easi.uni-bayreuth.de/crossnfi#CircleSample
+:CircleSample rdf:type owl:Class ;
+              rdfs:subClassOf :FixedAreaSample ;
+              skos:definition "a sample taken from a circle shaped area"@en ;
+              skos:prefLabel "Kreisprobe"@de ,
+                             "circle sample"@en ,
+                             "muestra de circulo"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#CircleSampleArea
+:CircleSampleArea rdf:type owl:Class ;
+                  rdfs:subClassOf :SampleArea ;
+                  skos:prefLabel "Kreisprobefläche"@de ,
+                                 "a sample area with a central location and a radius, thus defining a circle shape."@en ,
+                                 "circle sample area"@en ,
+                                 "área circular de muestreo"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Classification
@@ -1021,13 +1154,19 @@ For the US FIA the cluster area set is the main class dealing with the event and
                                "datos de acopiamiento"@es .
 
 
-###  https://www.easi.uni-bayreuth.de/crossnfi#Conifer
-:Conifer rdf:type owl:Class ;
-         rdfs:subClassOf :Tree ;
-         rdfs:isDefinedBy "Wikipedia, crossnfi"@en ;
-         rdfs:label "Nadelbaum"@de ,
-                    "conifer"@en ;
-         skos:definition "Conifers are primarily perennial, woody trees, mostly evergreen and mostly with needle shaped leaves,  having a regular branching pattern, reproducing with male and female cones, usually on the same tree."@en .
+###  https://www.easi.uni-bayreuth.de/crossnfi#ConcentricCirclesSample
+:ConcentricCirclesSample rdf:type owl:Class ;
+                         rdfs:subClassOf :FixedAreaSample ;
+                         skos:definition """a composite sample consisting of several samples sharing the same central location. The contained samples are either
+
+1. a single central fixed circle sample and several stacked outer ring samples, where each sample has its own minimum DBH requirement and there is no maximum DBH requirement. 
+
+or
+
+2.  several fixed circle samples sharing the same minimum DBH requirement, while inner circles have a maximum DBH requirement"""@en ;
+                         skos:prefLabel "Probe von konzentrischen Kreisen"@de ,
+                                        "concentric circle sample"@en ,
+                                        "muestreo de circulos concéntricos"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#CriteriaChangeInvalid
@@ -1042,7 +1181,7 @@ For the US FIA the cluster area set is the main class dealing with the event and
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#CriteriaChangeValid
 :CriteriaChangeValid rdf:type owl:Class ;
-                     rdfs:subClassOf :SampleTree ;
+                     rdfs:subClassOf :NewSampleTree ;
                      skos:prefLabel "a tree which was present and  not sampled in the previous inventory cyvle because it was non eligible back then, but is eligible in this inventory cycle cause of a change in the sampling criterias"@en ,
                                     "cambio de criterios  - válido"@es ,
                                     "criteria change - valid"@en ,
@@ -1130,13 +1269,13 @@ For multi-stemmed trees, d.r.c. is calculated from an equation that incorporates
                          "distancia"@es .
 
 
-###  https://www.easi.uni-bayreuth.de/crossnfi#FixedCircleSample
-:FixedCircleSample rdf:type owl:Class ;
-                   rdfs:subClassOf :SampleOfTreesOfMinDiameter ;
-                   skos:definition "a sample taken from a circle shaped area"@en ;
-                   skos:prefLabel "Probe mit festem Probekreis"@de ,
-                                  "fixed circle sample"@en ,
-                                  "muestra de circulo fijado"@es .
+###  https://www.easi.uni-bayreuth.de/crossnfi#FixedAreaSample
+:FixedAreaSample rdf:type owl:Class ;
+                 rdfs:subClassOf :Sample ;
+                 skos:definition "a sample which select its contained entities by them being located on a fixed area"@en ;
+                 skos:prefLabel "Probe mit fester Fläche"@de ,
+                                "fixed area sample"@es ,
+                                "muestreo de área fijado"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Forest
@@ -1216,10 +1355,24 @@ German non-stocked forest area is excluded, although it would partly be included
                              "growth region"@en .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#Gymnosperm
+:Gymnosperm rdf:type owl:Class ;
+            rdfs:subClassOf :Plant ;
+            rdfs:isDefinedBy "Wikipedia"@en ;
+            rdfs:seeAlso <https://en.wikipedia.org/wiki/Gymnosperm> ;
+            skos:definition "The gymnosperms ( from Ancient Greek γυμνός, gymnós 'naked' and σπέρμα, spérma 'seed', thus 'naked seed') are a group of woody, perennial seed-producing plants, typically lacking the protective outer covering which surrounds the seeds in flowering plants, that include conifers, cycads, ginkgos, and gnetophytes, forming the clade Gymnospermae. The name is based on the unenclosed condition of their seeds (called ovules in their unfertilized state). The non-encased condition of their seeds contrasts with the seeds and ovules of flowering plants (angiosperms), which are enclosed within an ovary. Gymnosperm seeds develop either on the surface of scales or leaves, which are often modified to form cones, or on their own as in yew, Torreya, and Ginkgo."@en ;
+            skos:note "Fungiert als Ersatz für die Unterschedung zwischen 'Laubbaum' (angiosperm) und  'Nadelbaum' (gymnosperm)."@de ,
+                      "This is used as replacement for the distinction between 'hardwood' (angiosperm) and 'softwood' (gymnosperm)."@en ;
+            skos:prefLabel "Nacktsamer"@de ,
+                           "gymnosperm"@en ,
+                           "gymnosperma"@es .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Herb
 :Herb rdf:type owl:Class ;
-      rdfs:subClassOf :Plant ;
-      rdfs:isDefinedBy "Wikipedia"@en ;
+      rdfs:subClassOf :PlantHabit ;
+      rdfs:seeAlso <https://en.wikipedia.org/wiki/Herbaceous_plant> ;
+      skos:definition "Herbaceous plants are vascular plants that have no persistent woody stems above ground."@en ;
       skos:prefLabel "herbaceous plant"@en ,
                      "hierba"@es ,
                      "krautige Pflanze"@de .
@@ -1237,7 +1390,7 @@ German non-stocked forest area is excluded, although it would partly be included
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Ingrowth
 :Ingrowth rdf:type owl:Class ;
-          rdfs:subClassOf :SampleTree ;
+          rdfs:subClassOf :NewSampleTree ;
           skos:definition "a sample tree not sampled in the previous inventory cycle, either because it was present, but didn't meet the sample's dimension criteria (ingrowth proper) or because it seminated and grew into the sample during the inventory interval (throughgrowth)."@en ,
                           "incorporación"@es ,
                           "ingrowth"@en ,
@@ -1321,7 +1474,7 @@ German non-stocked forest area is excluded, although it would partly be included
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#LandUseChangeValid
 :LandUseChangeValid rdf:type owl:Class ;
-                    rdfs:subClassOf :SampleTree ;
+                    rdfs:subClassOf :NewSampleTree ;
                     skos:definition "Landnutzungsänderung - gültig"@de ,
                                     "a tree was not sampled in the previous inventory cylcle because it was assigned to a nonforest plot subarea,  but it is sampled in this cycle because it is assigned to a forest plot subarea."@en ,
                                     "cambio de uso de suelo - válido"@es ,
@@ -1355,6 +1508,15 @@ German non-stocked forest area is excluded, although it would partly be included
                  skos:prefLabel "fustal medio"@es ,
                                 "medium sawtimber"@en ,
                                 "mittleres Baumholz"@de .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#MovedValid
+:MovedValid rdf:type owl:Class ;
+            rdfs:subClassOf :NewSampleTree ;
+            skos:definition "a tree which was not eligible in the previous inventory cycle by a too big distance, but is in the current cycle  becauce of pysical activity at the site, eg earth movements."@en ;
+            skos:prefLabel "bewegt - gültig"@de ,
+                           "moved - valid"@en ,
+                           "movido - válido"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#MunicipalOwner
@@ -1445,6 +1607,15 @@ In Germany often identical with NUTS1."""@en ;
                              skos:prefLabel "Daten einer Nationale Forstinventur"@de ,
                                             "National Forest Inventory data"@en ,
                                             "datos de un inventario forestal nacional"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#NewSampleTree
+:NewSampleTree rdf:type owl:Class ;
+               rdfs:subClassOf :SampleTree ;
+               skos:definition "a tree which was not sampled in the previous inventory cycle, but is sampled in the current cycle"@en ;
+               skos:prefLabel "neuer Probebaum"@de ,
+                              "new sample tree"@en ,
+                              "árbol  muestreado nuevo"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#NonForestArea
@@ -1637,6 +1808,24 @@ The US FIA either includes them in the forest if they don't meet the relevant si
        skos:prefLabel "Pflanze"@de ,
                       "plant"@en ,
                       "planta"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#PlantClassification
+:PlantClassification rdf:type owl:Class ;
+                     rdfs:subClassOf :Classification ;
+                     skos:prefLabel "Pflanzenklassifizierung"@de ,
+                                    "clasificación de planta"@es ,
+                                    "plant classification"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#PlantHabit
+:PlantHabit rdf:type owl:Class ;
+            rdfs:subClassOf :PlantClassification ;
+            rdfs:seeAlso <https://en.wikipedia.org/wiki/Glossary_of_plant_morphology#Plant_habit> ;
+            skos:definition "Plant habit or habitus refers to the overall shape of a plant, and it describes a number of components such as stem length and development, branching pattern, and texture."@en ;
+            skos:prefLabel "Pflanzenwuchsform"@de ,
+                           "hábito de planta"@es ,
+                           "plant habit"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#PlotAbioticProcess
@@ -1837,6 +2026,10 @@ Generally there is no explicit definition, but it generally is the circle area o
                              [ rdf:type owl:Restriction ;
                                owl:onProperty :describedByPlot ;
                                owl:someValuesFrom :PlotDataset
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :inYear ;
+                               owl:someValuesFrom xsd:integer
                              ] ;
              rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
              skos:altLabel "condition class (FIA)"@en ;
@@ -1898,7 +2091,7 @@ FIA is the only NFI of the three which constructs these expliicitly. IFN (Invent
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#PlotSubareaClassification
 :PlotSubareaClassification rdf:type owl:Class ;
-                           rdfs:subClassOf :Classification ,
+                           rdfs:subClassOf :PlotAreaClassification ,
                                            [ rdf:type owl:Restriction ;
                                              owl:onProperty :classifies ;
                                              owl:someValuesFrom :PlotSubArea
@@ -2047,10 +2240,6 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
                         [ rdf:type owl:Restriction ;
                           owl:onProperty :describedBy ;
                           owl:someValuesFrom :NationalForestInventoryData
-                        ] ,
-                        [ rdf:type owl:Restriction ;
-                          owl:onProperty :inYear ;
-                          owl:someValuesFrom xsd:integer
                         ] ;
         rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
         skos:closeMatch "bfo : two-dimensional spatial region (9)"@en ;
@@ -2061,13 +2250,31 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
                        "región"@es .
 
 
-###  https://www.easi.uni-bayreuth.de/crossnfi#RemeasueredTree
-:RemeasueredTree rdf:type owl:Class ;
-                 rdfs:subClassOf :SampleTree ;
-                 skos:prefLabel "a sample tree which was also sampled in the previous inventory cycle"@en ,
-                                "remeasured tree"@en ,
-                                "wiederholt gemessener Baum"@de ,
-                                "árbol remuestrado"@es .
+###  https://www.easi.uni-bayreuth.de/crossnfi#RemeasuredTree
+:RemeasuredTree rdf:type owl:Class ;
+                rdfs:subClassOf :SampleTree ;
+                skos:prefLabel "a sample tree which was also sampled in the previous inventory cycle"@en ,
+                               "remeasured tree"@en ,
+                               "wiederholt gemessener Baum"@de ,
+                               "árbol remuestrado"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#RingSample
+:RingSample rdf:type owl:Class ;
+            rdfs:subClassOf :FixedAreaSample ;
+            skos:definition "a sample with a ring-shaped sample area" ;
+            skos:prefLabel "Ringprope"@de ,
+                           "muestreo annular"@es ,
+                           "ring sample"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#RingSampleArea
+:RingSampleArea rdf:type owl:Class ;
+                rdfs:subClassOf :SampleArea ;
+                skos:prefLabel "Ringprobefläche"@de ,
+                               "a ring shaped sample area, defined by an inner radius and an outer radius."@en ,
+                               "area annular de muestreo"@es ,
+                               "ring sample area"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Sample
@@ -2099,29 +2306,73 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#SampleArea
 :SampleArea rdf:type owl:Class ;
-            rdfs:subClassOf :PlotArea ;
+            rdfs:subClassOf :PlotArea ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasReferencePosition ;
+                              owl:someValuesFrom :Position
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :inYear ;
+                              owl:someValuesFrom xsd:integer
+                            ] ;
             rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-            skos:altLabel "subplot area (FIA)"@en ;
-            skos:definition "A part of a plot subarea on which the entities are located which a sample uses for measurements or data recordings."@en ;
+            skos:definition "A part of a plot main area on which the entities are located which a sample uses for measurements or data recordings."@en ;
             skos:prefLabel "Probefläche"@de ,
                            "sample area"@en ,
-                           "área de muestra"@es .
+                           "área de muestreo"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SampleClassification
+:SampleClassification rdf:type owl:Class ;
+                      rdfs:subClassOf :Classification ;
+                      skos:prefLabel "Klassifikation einer Probe"@de ,
+                                     "classificación de un muestreo"@es ,
+                                     "classification of a sample"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SampleContent
+:SampleContent rdf:type owl:Class ;
+               rdfs:subClassOf :SampleClassification ;
+               skos:definition "a classification telling which kind of entities are sampled"@en ;
+               skos:prefLabel "Probeninhalt"@de ,
+                              "contenido del muestreo"@es ,
+                              "sample content"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfCountOfTreesBelowMinDiameter
+:SampleOfCountOfTreesBelowMinDiameter rdf:type owl:Class ;
+                                      rdfs:subClassOf :SampleContent ;
+                                      skos:prefLabel "Probe von Zählungen von Bäumen unter dem Mindestdurchmesser"@de ,
+                                                     "a sample containing counts of trees which do not satisfy a NFI specific minimum diameter."@en ,
+                                                     "muestreo de ceonteos de árboles debajo del diámetro minimo"@es ,
+                                                     "sample of counts of trees below minimum diameter"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfCountsOfTreesAboveMinDiameter
+:SampleOfCountsOfTreesAboveMinDiameter rdf:type owl:Class ;
+                                       rdfs:subClassOf :SampleContent ;
+                                       skos:prefLabel "Probe von Zählungen von Bäumen über dem Mindestdurchmesser"@de ,
+                                                      "muestreo de conteos de árboles encima del diámetro minimo"@es ,
+                                                      "sample of counts of trees above minimum diameter"@en ,
+                                                      "sample of counts of trees whose DBH satisfies a minimal requirement"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfTreesAboveMinDiameter
+:SampleOfTreesAboveMinDiameter rdf:type owl:Class ;
+                               rdfs:subClassOf :SampleContent ;
+                               skos:definition "sample of trees whose DBH satisfies a minimal requirement"@en ;
+                               skos:prefLabel "Probe von Bäumen über dem Mindestdurchmesser"@de ,
+                                              "muestra de árboles encima del diámetro minimal"@es ,
+                                              "sample of trees above minimum diameter"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfTreesBelowMinDiameter
 :SampleOfTreesBelowMinDiameter rdf:type owl:Class ;
-                               rdfs:subClassOf :Sample ;
+                               rdfs:subClassOf :SampleContent ;
+                               skos:definition "a sample containing trees  which do not satisfy a NFI specific minimum diameter."@en ,
+                                               "muestreo de árboles debajo del diámetro minimo"@es ;
                                skos:prefLabel "sample of trees below minimum diameter"@en ,
                                               "Probe von Bäumen unter dem Mindestdurchmesser" .
-
-
-###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfTreesOfMinDiameter
-:SampleOfTreesOfMinDiameter rdf:type owl:Class ;
-                            rdfs:subClassOf :Sample ;
-                            skos:definition "sample of trees, whose DBH surpasses a minimal requirement"@en ;
-                            skos:prefLabel "Probe von Bäumen über dem Mindestdurchmesser"@de ,
-                                           "muestra de árboles encima del diámetro minimal"@es ,
-                                           "sample of trees of minimum diameter"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#SampleTree
@@ -2134,7 +2385,7 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
 If  death related classifications are noted and a very reduced set of measurements are taken, or if the sampling process for general dead wood / down woody material is applied, the tree is classified as discarded tree."""@en ;
             skos:prefLabel "Probebaum"@en ,
                            "sample tree"@en ,
-                           "árbol muestrado"@es .
+                           "árbol muestreado"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#SampledCluster
@@ -2205,7 +2456,7 @@ If  death related classifications are noted and a very reduced set of measuremen
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#SamplingErrorValid
 :SamplingErrorValid rdf:type owl:Class ;
-                    rdfs:subClassOf :SampleTree ;
+                    rdfs:subClassOf :NewSampleTree ;
                     skos:definition "a tree which was present and  not sampled in the previous inventory cyvle, but should have been sampled, and is samplen in this inventory cycle."@en ;
                     skos:prefLabel "Aufnahmefehler - gültig"@de ,
                                    "error de muestreo - válido"@es ,
@@ -2240,18 +2491,18 @@ Maximum requirements :
                          "seedling"@en .
 
 
-###  https://www.easi.uni-bayreuth.de/crossnfi#ShrankOrMoved
-:ShrankOrMoved rdf:type owl:Class ;
-               rdfs:subClassOf :InvalidTree ;
-               skos:definition "a tree which was eligible in the previous inventory cycle, but is no more cause of either decreasing dimension (eg damage events) or increased distance (eg earth movements)."@en ;
-               skos:prefLabel "disminuido o movido"@es ,
-                              "geschrumpft oder bewegt"@de ,
-                              "shrank or moved"@en .
+###  https://www.easi.uni-bayreuth.de/crossnfi#ShrankOrMovedInvalid
+:ShrankOrMovedInvalid rdf:type owl:Class ;
+                      rdfs:subClassOf :InvalidTree ;
+                      skos:definition "a tree which was eligible in the previous inventory cycle, but is no more cause of either decreasing dimension (eg damage events) or increased distance (eg earth movements)."@en ;
+                      skos:prefLabel "disminuido o movido"@es ,
+                                     "geschrumpft oder bewegt"@de ,
+                                     "shrank or moved"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Shrub
 :Shrub rdf:type owl:Class ;
-       rdfs:subClassOf :Plant ;
+       rdfs:subClassOf :PlantHabit ;
        rdfs:isDefinedBy "FAO  Forest Resource Assement - Terms and Definitions"@en ;
        rdfs:seeAlso <https://www.fao.org/forest-resources-assessment/en/> ;
        skos:definition "Woody perennial plant, generally more than 0.5 meters and less than 5 meters in height at maturity and without a single main stem and definite crown"@en ;
@@ -2481,7 +2732,7 @@ Spanish IFN:  forest trees stocking on an area of which they cover at least 10 %
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Tree
 :Tree rdf:type owl:Class ;
-      rdfs:subClassOf :Plant ;
+      rdfs:subClassOf :PlantHabit ;
       rdfs:isDefinedBy "FAO  Forest Resource Assement - Terms and Definitions"@en ;
       rdfs:seeAlso <https://www.fao.org/forest-resources-assessment/en/> ;
       skos:definition "A woody perennial with a single main stem, or in the case of coppice with several stems, having a more or less definite crown."@en ;
@@ -2523,6 +2774,15 @@ Tomppo et al base point: On level terrain the base point is the point resulting 
                                    "estado de muestreo"@es ,
                                    "sampling status"@en ,
                                    "sampling status of a tree in an inventory cycle"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#UnknownVitalStatus
+:UnknownVitalStatus rdf:type owl:Class ;
+                    rdfs:subClassOf :VitalStatus ;
+                    skos:definition "the vital status of the tree is unknown, mostly because it stopped being tracked by the inventory (eg. by now stocking on a nonforest plot  subarea)."@en ;
+                    skos:prefLabel "desconocido"@es ,
+                                   "unbekannt"@de ,
+                                   "unknown"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Vegetation
@@ -2612,17 +2872,70 @@ The Spanish IFN and the US FIA have  a finer classification, but the German BWI 
 ###  http://qudt.org/vocab/quantitykind/DimensionlessRatio
 quantitykind:DimensionlessRatio rdf:type owl:NamedIndividual ,
                                          qudt:QuantityKind ;
-                                rdfs:isDefinedBy <http://qudt.org/3.5.3/vocab/quantitykind> .
+                                rdfs:isDefinedBy <http://qudt.org/3.5.4/vocab/quantitykind> ;
+                                rdfs:label "Dimensionless Ratio"@en ,
+                                           "Dimensionloses Verhältnis"@de ,
+                                           "ratio sin dimensiön"@es .
+
+
+###  http://qudt.org/vocab/quantitykind/LENGTH
+quantitykind:LENGTH rdf:type owl:NamedIndividual ,
+                             qudt:QuantityKind ;
+                    dcterms:description "In geometric measurements, length most commonly refers to the longest dimension of an object. In some contexts, the term \"length\" is reserved for a certain dimension of an object along which the length is measured."@en ;
+                    rdfs:label "Length"@en ,
+                               "Länge"@de ,
+                               "longitud"@es .
 
 
 ###  http://qudt.org/vocab/unit/FRACTION
 unit:FRACTION rdf:type owl:NamedIndividual ,
                        qudt:Unit ;
+              qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
               dcterms:description "Fraction is a unit for 'Dimensionless Ratio' expressed as the value of the ratio itself." ;
-              rdfs:isDefinedBy <http://qudt.org/3.5.3/vocab/unit> ;
+              rdfs:isDefinedBy <http://qudt.org/3.5.4/vocab/unit> ;
               skos:prefLabel "Anteil"@de ,
                              "Fraction"@en ,
                              "parte"@es .
+
+
+###  http://qudt.org/vocab/unit/FT
+unit:FT rdf:type owl:NamedIndividual ,
+                 qudt:Unit ;
+        qudt:hasQuantityKind quantitykind:LENGTH ;
+        qudt:scalingOf unit:M ;
+        qudt:conversionMultiplier 0.3048 ;
+        dcterms:description "A foot is a unit of length defined as being 0.3048 m exactly and used in the imperial system of units and United States customary units. It is subdivided into 12 inches. The foot is still officially used in Canada and still commonly used in the United Kingdom, although the latter has partially metricated its units of measurement."@en ;
+        rdfs:isDefinedBy <http://qudt.org/3.5.4/vocab/unit> ;
+        rdfs:label "Foot"@en ,
+                   "Fuß"@de ,
+                   "pie"@es .
+
+
+###  http://qudt.org/vocab/unit/IN
+unit:IN rdf:type owl:NamedIndividual ,
+                 qudt:Unit ;
+        qudt:hasQuantityKind quantitykind:LENGTH ;
+        qudt:scalingOf unit:M ;
+        qudt:conversionMultiplier 0.0254 ;
+        dcterms:description "An inch is the name of a unit of length in a number of different systems, including Imperial units, and United States customary units. There are 36 inches in a yard and 12 inches in a foot. Corresponding units of area and volume are the square inch and the cubic inch."@en ;
+        rdfs:isDefinedBy <http://qudt.org/3.5.4/vocab/unit> ;
+        rdfs:label "Inch"@de ,
+                   "Inch"@en ,
+                   "pulgada"@es .
+
+
+###  http://qudt.org/vocab/unit/M
+unit:M rdf:type owl:NamedIndividual ,
+                qudt:Unit ;
+       qudt:hasQuantityKind quantitykind:LENGTH ;
+       qudt:scalingOf unit:M ;
+       qudt:conversionMultiplier 1.0 ;
+       dcterms:description "The metric and SI base unit of distance. The 17th General Conference on Weights and Measures in 1983 defined the meter as that distance that makes the speed of light in a vacuum equal to exactly 299 792 458 meters per second. The speed of light in a vacuum, , is one of the fundamental constants of nature. The meter is equal to approximately 1.093 613 3 yards, 3.280 840 feet, or 39.370 079 inches."@en ;
+       rdfs:isDefinedBy "http://qudt.org/3.5.4/vocab/unit" ;
+       rdfs:label "Meter"@de ,
+                  "Meter"@en-us ,
+                  "Metre"@en ,
+                  "Metro"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#bwi

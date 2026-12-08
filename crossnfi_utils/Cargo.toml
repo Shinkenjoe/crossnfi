@@ -8,6 +8,10 @@ description.workspace = true
 [dependencies]
 tokio-postgres = { version = "0.7.18" }
 tokio = { workspace = true } 
+xshell = { version = "0.2.7" }
+anyhow = { version = "1" }
+serde_json = { version = "1" }
+serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
 rstest = { version = "0.28.0" }

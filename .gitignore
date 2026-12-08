@@ -20,9 +20,8 @@ target
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# users shall specify credentials themselves
-data/connection/user.txt
-data/connection/password.txt
+# users shall specify credentials in the config file
+#cnfi_configuration.json
 
 # we don't backup Cargo.lock
 Cargo.lock

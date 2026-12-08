@@ -1,0 +1,24 @@
+LOAD CSV
+     FROM './fia_species_matched.csv' (fia_name, correction, col_id, col_address)
+     INTO postgresql:///crossnfi?cnfi.fia_species_list_corrections (fia_name, correction)
+
+WITH      truncate,
+          skip header = 1,
+          fields optionally enclosed by '"',
+          fields escaped by double-quote,
+          fields terminated by ','
+
+SET       client_encoding to 'latin1',
+          work_mem to '16MB', 
+          maintenance_work_mem to '512MB',
+          search_path TO 'fia',
+          role TO 'ddl_admin',
+          standard_conforming_strings to 'on'
+
+BEFORE LOAD DO
+    $$ drop table if exists cnfi.fia_species_list_corrections; $$,
+    $$ create table cnfi.fia_species_list_corrections (
+       fia_name text, 
+       correction text
+       );
+  $$;
