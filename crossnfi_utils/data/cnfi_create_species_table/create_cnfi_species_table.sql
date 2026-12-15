@@ -1,3 +1,7 @@
+-- remove other kingdoms from col 
+-- there are clashing geni names from the Animal kingdom
+delete from cnfi.col_name_usage_import col
+where not col.kingdom = 'Plantae'; 
 
 -- fia
 
@@ -32,6 +36,13 @@ where m.fia_code = fsl.fia_code;
 
 -- changes informed by later inspection of the tables
 -- species merged 
+
+-- Cordia obliqua and Cordia dichotoma
+-- Cordia obliqua,Cordia dichotoma,6B2HR,https://www.catalogueoflife.org/data/taxon/6B2HR
+update cnfi.fia_species_list_import fsl
+	set fia_code_2 = 6737, fia_all_codes = '{6737, 6733}', fia_name_2 = 'Cordia obliqua'
+where fsl.fia_code = 6733;
+delete from cnfi.fia_species_list_import fsl where fsl.fia_code = 6737;
 
 -- Nectandra patens and Nectandra coriacea
 update cnfi.fia_species_list_import fsl
@@ -511,6 +522,10 @@ update lookup.lookup_tree_species lts
 set scientific = 'gap' 
 where code in (951, 950) ;
 
+update lookup.lookup_tree_species lts 
+set scientific = 'Alnus alnobetula subsp. alnobetula' 
+where code in (213) ;
+
 drop view if exists cnfi.bwi_agg;
 create view cnfi.bwi_agg as 
 	(select scientific, min(code) as newest_code, count(code) as cnt,
@@ -960,9 +975,9 @@ alter table cnfi.species
 	drop column if exists bwi_col_id,
 	drop column if exists fia_col_id,
 	drop column if exists ifn_col_id,
-    drop column if exists bwi_match_col_id, 
-    drop column if exists fia_match_col_id, 
-    drop column if exists ifn_match_col_id;
+    drop column if exists match_col_id_bwi, 
+    drop column if exists match_col_id_fia, 
+    drop column if exists match_col_id_ifn;
 
 drop table if exists cnfi.species_prepare cascade; 
 drop table if exists cnfi.col_bwi cascade;
@@ -1011,6 +1026,24 @@ from cnfi.spanish_name n
 where n.id = s.id;
 
 drop view if exists cnfi.spanish_name;
+
+-- delete identical rows
+delete  from cnfi.species 
+where ctid not in (select min(ctid)
+from cnfi.species s
+group by s.*);
+
+-- add primary key constraint 
+ALTER TABLE cnfi.species
+ADD PRIMARY KEY (id);
+
+-- drop unused columns
+alter table cnfi.species
+	drop column if exists match_col_id_bwi, 
+	drop column if exists match_col_id_fia,
+	drop column if exists match_col_id_ifn; 
+	
+	
 
 
 

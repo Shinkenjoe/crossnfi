@@ -2,6 +2,8 @@
 @prefix d: <https://www.easi.uni-bayreuth.de/crossnfi/data/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix bwi: <https://www.easi.uni-bayreuth.de/crossnfi_bwi#> .
+@prefix col: <https://www.catalogueoflife.org/data/taxon/> .
+@prefix fia: <https://www.easi.uni-bayreuth.de/crossnfi_fia#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -18,7 +20,8 @@
 
 <https://www.easi.uni-bayreuth.de/crossnfi> rdf:type owl:Ontology ;
                                              owl:versionIRI <https://www.easi.uni-bayreuth.de/crossnfi_0.1> ;
-                                             owl:imports <https://www.easi.uni-bayreuth.de/crossnfi_bwi_0.1> ;
+                                             owl:imports <https://www.easi.uni-bayreuth.de/crossnfi_bwi_0.1> ,
+                                                         <https://www.easi.uni-bayreuth.de/crossnfi_fia_0.1> ;
                                              dcterms:description "An ontology to enable ODBA access for national forest inventories (NFI)"@en ;
                                              rdfs:label "crossnfi ontology 0.1"@en .
 
@@ -53,6 +56,13 @@ skos:note rdf:type owl:AnnotationProperty .
 ###  http://www.w3.org/2004/02/skos/core#prefLabel
 skos:prefLabel rdf:type owl:AnnotationProperty ;
                rdfs:subPropertyOf rdfs:label .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasAuthor
+:hasAuthor rdf:type owl:AnnotationProperty ;
+           skos:prefLabel "has author"@en ,
+                          "hat Autor oder Autorin"@de ,
+                          "tiene autor o autora"@es .
 
 
 #################################################################
@@ -115,7 +125,9 @@ geo:sfWithin rdf:type owl:ObjectProperty ;
 
 
 ###  http://www.w3.org/2002/07/owl#topObjectProperty
-owl:topObjectProperty rdfs:range qudt:Unit .
+owl:topObjectProperty owl:inverseOf :hasPlantHabit ;
+                      rdfs:range qudt:Unit ,
+                                 :SampleMemberAccess .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#assignedByArea
@@ -288,6 +300,15 @@ entities for which there is data to be found at a plot. These entities are sampl
                            "tiene azimuth"@es .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasBasalAreaFactor
+:hasBasalAreaFactor rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf :hasQuality ;
+                    skos:definition "relates an angle count sample to the basal area factor it uses"@en ;
+                    skos:prefLabel "has basal area factor"@en ,
+                                   "hat Grundflächenfaktor"@de ,
+                                   "tiene factor de área basimétrica de"@es .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasClusterSamplingStatus
 :hasClusterSamplingStatus rdf:type owl:ObjectProperty ;
                           rdfs:subPropertyOf :isClassifiedAs ;
@@ -303,10 +324,10 @@ entities for which there is data to be found at a plot. These entities are sampl
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasCount
 :hasCount rdf:type owl:ObjectProperty ;
           rdfs:subPropertyOf :hasQuality ;
-          rdfs:domain :AngleCountSample ;
-          rdfs:range :AngleCount ;
+          rdfs:domain :Sample ;
+          rdfs:range :Count ;
           rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-          skos:definition "relates an angle count sample to one of its angle counts"@en ;
+          skos:definition "relates a sample to one of its counts"@en ;
           skos:prefLabel "has count"@en ,
                          "hat Anzahl"@de ,
                          "tiene conteo"@es .
@@ -407,7 +428,7 @@ entities for which there is data to be found at a plot. These entities are sampl
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasPlantHabit
 :hasPlantHabit rdf:type owl:ObjectProperty ;
-               rdfs:subPropertyOf :hasQuality ;
+               rdfs:subPropertyOf :isClassifiedAs ;
                skos:definition "relates a plant to its plant habit classification"@en .
 
 
@@ -473,6 +494,18 @@ plot main area's reference position."""@en .
                                  "tiene contenido de muestreo"@es .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasSampleMemberAccess
+:hasSampleMemberAccess rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf :isClassifiedAs ;
+                       owl:inverseOf :isSampleMemberAccess ;
+                       rdfs:domain :Sample ;
+                       rdfs:range :SampleMemberAccess ;
+                       skos:definition "relates a sample to its classification on sample member access"@en ;
+                       skos:prefLabel "has sample member access"@en ,
+                                      "hat Stichprobenelementszugriff"@de ,
+                                      "tiene acceso de elemento de muestra"@es .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasScheduled
 :hasScheduled rdf:type owl:ObjectProperty ;
               rdfs:subPropertyOf geo:hasGeometry ;
@@ -494,6 +527,17 @@ plot main area's reference position."""@en .
           skos:prefLabel "has slope"@en ,
                          "hat Neigung"@de ,
                          "tiene pendiente"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#hasSpecies
+:hasSpecies rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf :isClassifiedAs ;
+            owl:inverseOf :isSpeciesOf ;
+            rdfs:range :Species ;
+            skos:prefLabel "has species"@en ,
+                           "hat Art"@de ,
+                           "relates a plant or set of plants to its species classification"@en ,
+                           "tiene especie"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#hasStandSizeClass
@@ -690,6 +734,27 @@ Range: a sample or data collections like a national forest inventory, a cluster 
                                   "ist Probeninhalt von"@de .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#isSampleMemberAccess
+:isSampleMemberAccess rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf :classifies ;
+                      rdfs:domain :SampleMemberAccess ;
+                      rdfs:range :Sample ;
+                      skos:definition "relates a classification of sample member access to the sample it classifies"@en ;
+                      skos:prefLabel "es acceso de elemento de muestra de"@de ,
+                                     "is sample member access of"@en ,
+                                     "ist Stichprobenelementszugriff von"@de .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#isSpeciesOf
+:isSpeciesOf rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf :classifies ;
+             rdfs:domain :Species ;
+             skos:definition "relates a species classfication to the plant or set of plants it classifies"@en ;
+             skos:prefLabel "es especie de"@es ,
+                            "is species of"@en ,
+                            "ist von der Art"@de .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#isStageFor
 :isStageFor rdf:type owl:ObjectProperty ;
             owl:inverseOf :takesPlaceIn ;
@@ -855,6 +920,79 @@ geo:SpatialObject rdf:type owl:Class ;
                   skos:prefLabel "Anything spatial (being or having a shape, position or an extent)"@en .
 
 
+###  https://www.catalogueoflife.org/data/taxon/C2SM
+col:C2SM rdf:type owl:Class ;
+         rdfs:subClassOf :Angiosperm ;
+         skos:altLabel "aliso blanco"@es ,
+                       "white alder"@en ;
+         skos:prefLabel "Alnus rhombifolia" ;
+         :hasAuthor "Nutt." .
+
+
+###  https://www.catalogueoflife.org/data/taxon/QCJN
+col:QCJN rdf:type owl:Class ;
+         rdfs:subClassOf :Angiosperm ;
+         skos:altLabel "alcanforero"@es ,
+                       "camphortree"@en ,
+                       "Cinnamomum camphora" ;
+         skos:prefLabel "Camphora officinarum" .
+
+
+###  https://www.catalogueoflife.org/data/taxon/4J24H
+<https://www.catalogueoflife.org/data/taxon/4J24H> rdf:type owl:Class ;
+                                                   rdfs:subClassOf :Gymnosperm ;
+                                                   skos:altLabel "Pinus cembra (Cembra pine)"@en ,
+                                                                 "Zirbelkiefer"@de ;
+                                                   skos:prefLabel "Pinus cembra" ;
+                                                   :hasAuthor "L." .
+
+
+###  https://www.catalogueoflife.org/data/taxon/4T7YV
+<https://www.catalogueoflife.org/data/taxon/4T7YV> rdf:type owl:Class ;
+                                                   rdfs:subClassOf :Angiosperm ;
+                                                   skos:altLabel "Robinie"@de ,
+                                                                 "black locust"@en ,
+                                                                 "pan y quesillo"@es ;
+                                                   skos:prefLabel "Robinia pseudoacacia" .
+
+
+###  https://www.catalogueoflife.org/data/taxon/5VR7S
+<https://www.catalogueoflife.org/data/taxon/5VR7S> rdf:type owl:Class ;
+                                                   rdfs:subClassOf :Angiosperm ;
+                                                   skos:altLabel "Echte Mehlbeere"@de ,
+                                                                 "common whitebeam (Sorbus aria)"@en ,
+                                                                 "mostajo"@es ,
+                                                                 "Sorbus aria" ;
+                                                   skos:prefLabel "Aria edulis" .
+
+
+###  https://www.catalogueoflife.org/data/taxon/6GL83
+<https://www.catalogueoflife.org/data/taxon/6GL83> rdf:type owl:Class ;
+                                                   rdfs:subClassOf :Angiosperm ;
+                                                   skos:prefLabel "Erica arborea" ;
+                                                   :hasAuthor "L." .
+
+
+###  https://www.catalogueoflife.org/data/taxon/6WHCL
+<https://www.catalogueoflife.org/data/taxon/6WHCL> rdf:type owl:Class ;
+                                                   rdfs:subClassOf :Gymnosperm ;
+                                                   skos:altLabel "Douglas-fir"@en ,
+                                                                 "Douglasie"@de ,
+                                                                 "Pino oregón"@es ;
+                                                   skos:prefLabel "Pseudotsuga menziesii" ;
+                                                   :hasAuthor "(Mirb.) Franco" .
+
+
+###  https://www.catalogueoflife.org/data/taxon/8KBM
+<https://www.catalogueoflife.org/data/taxon/8KBM> rdf:type owl:Class ;
+                                                  rdfs:subClassOf :Gymnosperm ;
+                                                  skos:altLabel "Coloradotanne"@de ,
+                                                                "abeto del noroeste"@es ,
+                                                                "white fir"@en ;
+                                                  skos:prefLabel "Abies concolor" ;
+                                                  :hasAuthor "(Gordon) Lindl. ex Hildebr." .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#AbioticProcess
 :AbioticProcess rdf:type owl:Class ;
                 rdfs:subClassOf :Process ;
@@ -889,7 +1027,7 @@ Life is the capacity in matter, formed of one or more units called cells, for pr
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Angiosperm
 :Angiosperm rdf:type owl:Class ;
-            rdfs:subClassOf :Plant ;
+            rdfs:subClassOf :Species ;
             rdfs:isDefinedBy "Wikipedia" ;
             rdfs:seeAlso <https://en.wikipedia.org/wiki/Flowering_plant> ;
             skos:definition "Flowering plants are plants that bear flowers and fruits, and form the clade Angiospermae  or Magnoliophyta. The term angiosperm is derived from the Greek words ἀγγεῖον (angeion: 'container, vessel') and σπέρμα (sperma; 'seed'), meaning that the seeds are enclosed within a fruit."@en ;
@@ -902,46 +1040,15 @@ Life is the capacity in matter, formed of one or more units called cells, for pr
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#AngleCount
 :AngleCount rdf:type owl:Class ;
-            rdfs:subClassOf :Quantity ;
-            skos:definition "number of trees counted in an angle count sample"@de ;
-            skos:note """Instances are related by ´qudt:hasUnit' to a ´qudt:Unit´, which ´qudt:hasQuantityKind´ ´quantitkind:Count´. This usually is ´unit:COUNT´
-
-Thes counts usually are diiferentiated by tree spescies to which this quantity realtes to by the property  ´ofSpecies´ 
-
-TODO: It would be better to integrate the count of a certain basal area factor as unit in QUDT."""@en ;
+            rdfs:subClassOf :Count ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasBasalAreaFactor ;
+                              owl:someValuesFrom :BasalArea
+                            ] ;
+            skos:definition "number of trees counted in an angle count sample. Each angle count is related to an angle count sample. The amount of  basal area a single count represents is given by the sample's  property `cnfi:hasBasalAreaFactor`."@en ;
             skos:prefLabel "Winkelanzahl"@de ,
                            "angle count"@en ,
                            "conteo angular relascópico"@es .
-
-
-###  https://www.easi.uni-bayreuth.de/crossnfi#AngleCountOfBasalAreaFactor1m2
-:AngleCountOfBasalAreaFactor1m2 rdf:type owl:Class ;
-                                rdfs:subClassOf :AngleCount ;
-                                rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-                                rdfs:label "angle count of basal area factor 1 m²"@en ;
-                                skos:definition "number of trees counted in an angle count sample of basal area factor 1 m²"@en ;
-                                skos:note """Instances are related by ´qudt:hasUnit' to a ´qudt:Unit´, which ´qudt:hasQuantityKind´ ´quantitkind:Count´. This usually is ´unit:COUNT´
-
-Thes counts usually are diiferentiated by tree spescies to which this quantity realtes to by the property  ´ofSpecies´ 
-
-TODO: It would be better to integrate the count of a certain basal area factor as unit in QUDT."""@en ;
-                                skos:prefLabel "Winkelanzahl mit Zählfaktor 4 m²"@de ,
-                                               "conteo angular relascópico de factor de proporcionalidad de 4 m²"@es .
-
-
-###  https://www.easi.uni-bayreuth.de/crossnfi#AngleCountOfBasalAreaFactor2m2
-:AngleCountOfBasalAreaFactor2m2 rdf:type owl:Class ;
-                                rdfs:subClassOf :AngleCount ;
-                                rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-                                skos:definition "number of trees counted in an angle count sample of basal area factor 4 m²"@en ;
-                                skos:note """Instances are related by ´qudt:hasUnit' to a ´qudt:Unit´, which ´qudt:hasQuantityKind´ ´quantitkind:Count´. This usually is ´unit:COUNT´
-
-Thes counts usually are diiferentiated by tree spescies to which this quantity realtes to by the property  ´ofSpecies´ 
-
-TODO: It would be better to integrate the count of a certain basal area factor as unit in QUDT."""@en ;
-                                skos:prefLabel "Winkelanzahl mit Zählfaktor 4 m²"@de ,
-                                               "angle count of basal area factor 2 m²"@en ,
-                                               "conteo angular relascópico de factor de proporcionalidad de 4 m²"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#AngleCountOfBasalAreaFactor4m2
@@ -963,12 +1070,12 @@ TODO: It would be better to integrate the count of a certain basal area factor a
 :AngleCountSample rdf:type owl:Class ;
                   rdfs:subClassOf :Sample ;
                   rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-                  skos:definition "A set of trees that is assigned to a central point by satisfying a certain diameter-distance requiremement. An Angle Count Sample is attributed by a basal area factor (BAF). A tree belongs to the Angle Count Sample, if and only if the relation of its diameter at breast height (in cm)  to its distance to the central point (in m) surpasses a minimum relation constant,  which corresponds to the basal area factor (eg. BAF 4 m² has the relation of ¹/₂₅)"@en ;
-                  skos:note """Often the trees in the sample are not rerred to individually but just counted, most often distuished by species. A count is refered to by the property 'cnfi:hasCount' and notes the corresponding species. For some angle count samples though the individual trees are recorded.
+                  skos:definition "A set of trees that is assigned to a central point by satisfying a certain diameter-distance requiremement. An Angle Count Sample is attributed by a basal area factor (BAF), referred here by the property `cnfi:hasBasalAreaFactor`. A tree belongs to the Angle Count Sample, if and only if the relation of its diameter at breast height (in cm)  to its distance to the central point (in m) surpasses a minimum relation constant,  which corresponds to the basal area factor (eg. BAF 4 m² has the relation of ¹/₂₅)"@en ;
+                  skos:note """Often the trees in the sample are not rerred to individually but just counted, most often distuished by species. A count is refered to by the property 'cnfi:hasCount' and notes the corresponding species. For some angle count samples though the individual trees are recorded and are referred to by `cnfi:contains`.
 
-The count of trees in an angle count sample is in a statistical relationship with the basal area of a fixed sample circle with the same central point and is thus used as an approximation to the basal area. In countries with using the metric system the counting factor corresponds to the basal area in m² added by a single tree falling into the angle count sample. The counting factors of 1 m², 2 m² and 4 m² are common.
+The count of trees in an angle count sample is in a statistical relationship with the basal area of a fixed sample circle with the same central point and is thus used as an approximation to the basal area. In countries with using the metric system the counting factor corresponds to the basal area in m² added by a single tree falling into the angle count sample. The counting factors of 1 m², 2 m² and 4 m² are common. A `cnfi:Count` refers to its basal area factor by `cnfi:hasBasalAreaFactor`. 
 
-Forest and Stand borders in the sample tree's and/or central point's vicinity are used for the reflection computation. This is a computational procedure, which reflects the sample tree's base areas on the aforementioned borders. Would the diameter of such a reflected tree  in combination with the refleæction's distance to the central point sufficeto fall into the ideal sample circle, then the preimage tree is counted twice in the sample."""@en ;
+Forest and Stand borders in the sample tree's and/or central point's vicinity are used for the reflection computation. This is a computational procedure, which reflects the sample tree's base areas on the aforementioned borders. Would the diameter of such a reflected tree  in combination with the refleæction's distance to the central point sufficeto fall into the ideal sample circle, then the preimage tree is counted twice in the sample. In the BWI these reflections are already found in the database and don't have to be computed."""@en ;
                   skos:prefLabel "Winkelzählprobe"@de ,
                                  "angle count sample"@en ,
                                  "muestra angular relascópica"@es .
@@ -1031,6 +1138,17 @@ macroplot"""@en ;
           skos:prefLabel "badlands"@en ,
                          "tierras yermas"@es ,
                          "Ödland"@de .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#BasalArea
+:BasalArea rdf:type owl:Class ;
+           rdfs:subClassOf :Quantity ;
+           rdfs:seeAlso <https://en.wikipedia.org/wiki/Basal_area> ;
+           skos:definition "Basal area is the cross-sectional area of trees at breast height (1.3m or 4.5 ft above ground). If one cut down all trees on an base area (eg acre or hectar) at 1.3 m or at  4.5 feet (1.4 m) off the ground and measured the area on the top of each stump (πr²), added them all together and divided by the base area,  that would be the basal area on that acre."@en ;
+           skos:note "usually `qudt:hasUnit` `unit:M2-PER-HA` or `:FT2-PER-AC`"@en ;
+           skos:prefLabel "Grundfläche"@en ,
+                          "basal area"@en ,
+                          "área basimétrica"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#BioticProcess
@@ -1169,6 +1287,18 @@ or
                                         "muestreo de circulos concéntricos"@es .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#Count
+:Count rdf:type owl:Class ;
+       rdfs:subClassOf :Quantity ;
+       skos:definition "a natural number derived from a counting process, eg counting indivduals in a set – possibly qualified by some classification  –   or from counting occurrences happening in a timespan"@en ;
+       skos:note """Instances are related by ´qudt:hasUnit' to a ´qudt:Unit´, which ´qudt:hasQuantityKind´ ´quantitkind:Count´. This usually is ´unit:COUNT´. 
+
+a frequent qualifyinc property is 'cnfi:ofSpecies' ."""@en ;
+       skos:prefLabel "Anzahl"@de ,
+                      "conteo"@es ,
+                      "count"@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#CriteriaChangeInvalid
 :CriteriaChangeInvalid rdf:type owl:Class ;
                        rdfs:subClassOf :InvalidTree ;
@@ -1230,7 +1360,11 @@ For multi-stemmed trees, d.r.c. is calculated from an equation that incorporates
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Dead
 :Dead rdf:type owl:Class ;
-      rdfs:subClassOf :VitalStatus .
+      rdfs:subClassOf :VitalStatus ;
+      skos:definition "An organism (or its material remains) which does not meet the criteria for being alive."@en ;
+      skos:prefLabel "dead"@en ,
+                     "muerto"@es ,
+                     "tot"@de .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Developed
@@ -1273,9 +1407,9 @@ For multi-stemmed trees, d.r.c. is calculated from an equation that incorporates
 :FixedAreaSample rdf:type owl:Class ;
                  rdfs:subClassOf :Sample ;
                  skos:definition "a sample which select its contained entities by them being located on a fixed area"@en ;
-                 skos:prefLabel "Probe mit fester Fläche"@de ,
+                 skos:prefLabel "Stichprobe mit fester Fläche"@de ,
                                 "fixed area sample"@es ,
-                                "muestreo de área fijado"@es .
+                                "muestra de área fijado"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Forest
@@ -1357,7 +1491,7 @@ German non-stocked forest area is excluded, although it would partly be included
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Gymnosperm
 :Gymnosperm rdf:type owl:Class ;
-            rdfs:subClassOf :Plant ;
+            rdfs:subClassOf :Species ;
             rdfs:isDefinedBy "Wikipedia"@en ;
             rdfs:seeAlso <https://en.wikipedia.org/wiki/Gymnosperm> ;
             skos:definition "The gymnosperms ( from Ancient Greek γυμνός, gymnós 'naked' and σπέρμα, spérma 'seed', thus 'naked seed') are a group of woody, perennial seed-producing plants, typically lacking the protective outer covering which surrounds the seeds in flowering plants, that include conifers, cycads, ginkgos, and gnetophytes, forming the clade Gymnospermae. The name is based on the unenclosed condition of their seeds (called ovules in their unfertilized state). The non-encased condition of their seeds contrasts with the seeds and ovules of flowering plants (angiosperms), which are enclosed within an ovary. Gymnosperm seeds develop either on the surface of scales or leaves, which are often modified to form cones, or on their own as in yew, Torreya, and Ginkgo."@en ;
@@ -1386,6 +1520,16 @@ German non-stocked forest area is excluded, although it would partly be included
                skos:prefLabel "actuación humana"@es ,
                               "human activity"@en ,
                               "menschliche Aktitvität"@de .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#IndividualAccess
+:IndividualAccess rdf:type owl:Class ;
+                  rdfs:subClassOf :SampleMemberAccess ;
+                  skos:definition "a sample gives individual access if all its members are accessible."@en ;
+                  skos:note "access uses properties with the topic of structural parthood like `cnfi:contains`"@en ;
+                  skos:prefLabel "acceso individual"@es ,
+                                 "individual access"@en ,
+                                 "individueller Zugriff"@de .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Ingrowth
@@ -1510,6 +1654,15 @@ German non-stocked forest area is excluded, although it would partly be included
                                 "mittleres Baumholz"@de .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#MonospecificSetOfPlants
+:MonospecificSetOfPlants rdf:type owl:Class ;
+                         rdfs:subClassOf :Obsolete ;
+                         skos:definition "a set of plants with all its members being of the same species"@en ;
+                         skos:prefLabel "Gruppe von Pflanzen einer Art"@de ,
+                                        "conjunto monoespecifico de plantas"@es ,
+                                        "monospecific set of plants"@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#MovedValid
 :MovedValid rdf:type owl:Class ;
             rdfs:subClassOf :NewSampleTree ;
@@ -1616,6 +1769,16 @@ In Germany often identical with NUTS1."""@en ;
                skos:prefLabel "neuer Probebaum"@de ,
                               "new sample tree"@en ,
                               "árbol  muestreado nuevo"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#NoSpecies
+:NoSpecies rdf:type owl:Class ;
+           rdfs:subClassOf :Species ;
+           skos:definition "A container for entities which are no living organisms and never have been, but appear in some NFI table of living organisms."@en ;
+           skos:note "An old version of the German BWI has a species of \"temporarily unstocked area\"."@en ;
+           skos:prefLabel "keine Art"@de ,
+                          "no especie"@es ,
+                          "no species"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#NonForestArea
@@ -1741,6 +1904,21 @@ In Germany often identical with NUTS1."""@en ;
                                   "not accessible"@en .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#Obsolete
+:Obsolete rdf:type owl:Class ;
+          skos:definition "discarded modelling approaches"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#OnlyCount
+:OnlyCount rdf:type owl:Class ;
+           rdfs:subClassOf :SampleMemberAccess ;
+           skos:definition "a sample gives only counts of its members, possibly partitioned along classification criterias"@es ;
+           skos:note "a sample relates to its Counts by `cnfi:hasCount`."@en ;
+           skos:prefLabel "nur Anzahl"@de ,
+                          "only count"@en ,
+                          "solamente conteo"@es .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#OrganizationallyImpossibleCluster
 :OrganizationallyImpossibleCluster rdf:type owl:Class ;
                                    rdfs:subClassOf :NonSampledCluster ;
@@ -1759,6 +1937,33 @@ In Germany often identical with NUTS1."""@en ;
                                 skos:prefLabel "imposiple organizadormente"@es ,
                                                "organisatorisch unmöglich"@de ,
                                                "organizationally impossible"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#OtherAngiosperm
+:OtherAngiosperm rdf:type owl:Class ;
+                 rdfs:subClassOf :Angiosperm ;
+                 skos:definition "a plant for which only the membership to the angiosperms was assessed"@en ;
+                 skos:prefLabel "anderer Bedecktsamer"@de ,
+                                "other flowering plant"@en ,
+                                "otra angiosperma"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#OtherGymnosperm
+:OtherGymnosperm rdf:type owl:Class ;
+                 rdfs:subClassOf :Gymnosperm ;
+                 skos:definition "a plant for which only the membership to the gymnosperms was assesed"@en ;
+                 skos:prefLabel "anderer Nacktsamer"@de ,
+                                "other gymnosperm"@en ,
+                                "otra gymnosperma"@es .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#OtherPteridophyte
+:OtherPteridophyte rdf:type owl:Class ;
+                   rdfs:subClassOf :Pteridophyte ;
+                   rdfs:comment "anderes Farngewächs"@de ,
+                                "other pteridophyte"@en ;
+                   skos:definition "a plant for which only the membership to the pteridophytes was assesed"@en ;
+                   skos:prefLabel "otro pteridofito"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#OwnerGroup
@@ -1813,6 +2018,7 @@ The US FIA either includes them in the forest if they don't meet the relevant si
 ###  https://www.easi.uni-bayreuth.de/crossnfi#PlantClassification
 :PlantClassification rdf:type owl:Class ;
                      rdfs:subClassOf :Classification ;
+                     skos:definition "classification of a single plant or a set of plants"@en ;
                      skos:prefLabel "Pflanzenklassifizierung"@de ,
                                     "clasificación de planta"@es ,
                                     "plant classification"@en .
@@ -2162,6 +2368,16 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
                         "process"@en .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#Pteridophyte
+:Pteridophyte rdf:type owl:Class ;
+              rdfs:subClassOf :Species ;
+              rdfs:seeAlso <https://en.wikipedia.org/wiki/Pteridophyte> ;
+              skos:altLabel "Gefäßsporenpflanze"@de ,
+                            "pteridofita"@es ,
+                            "pteridophyte"@en ;
+              skos:definition "A pteridophyte is a vascular plant with xylem and phloem that reproduces by means of spores."@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Quality
 :Quality rdf:type owl:Class ;
          rdfs:subClassOf [ rdf:type owl:Restriction ;
@@ -2279,7 +2495,8 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Sample
 :Sample rdf:type owl:Class ;
-        rdfs:subClassOf [ rdf:type owl:Restriction ;
+        rdfs:subClassOf :SetOfPlants ,
+                        [ rdf:type owl:Restriction ;
                           owl:onProperty :collectedOnArea ;
                           owl:someValuesFrom :SampleArea
                         ] ,
@@ -2296,10 +2513,14 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
                           owl:someValuesFrom xsd:integer
                         ] ;
         rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-        skos:broader <https://www.easi.uni-bayreuth.de/crossnfi> ,
-                     "bfo : object aggregate (27)"@en ;
-        skos:definition "A collection of entities which is chosen for measurements or data recordings. It is  a subset of a larger collection of entities (population)."@en ;
-        skos:prefLabel "Probe"@de ,
+        skos:broader <https://www.easi.uni-bayreuth.de/crossnfi> ;
+        skos:definition """A collection of plants which is chosen for measurements or data recordings. It is  a subset of a larger collection of entities (population). 
+It can refer to its members individually (by `cnfi:hasMember` ) or anonymously  by just counting them (by cnfi:hasCount)"""@en ;
+        skos:note """Most samples refer to their members individually, here using `cnfi:contains` and then are classifed as `cnfi:IndividualAccess` by `cnfi:hasSampleMemberAccess`. 
+
+Some samples only refer to their members by counting them, possibly qualified by species, referring to these counts by `cnfi:hasCount`. These are classified as
+`cnfi:OnlyCount`  by `cnfi:hasSampleMemberAccess`."""@en ;
+        skos:prefLabel "Stichprobe"@de ,
                        "muestra"@es ,
                        "sample"@en .
 
@@ -2339,22 +2560,13 @@ Thus it does not meet the criteria for forest vegetation, but did so in the past
                               "sample content"@en .
 
 
-###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfCountOfTreesBelowMinDiameter
-:SampleOfCountOfTreesBelowMinDiameter rdf:type owl:Class ;
-                                      rdfs:subClassOf :SampleContent ;
-                                      skos:prefLabel "Probe von Zählungen von Bäumen unter dem Mindestdurchmesser"@de ,
-                                                     "a sample containing counts of trees which do not satisfy a NFI specific minimum diameter."@en ,
-                                                     "muestreo de ceonteos de árboles debajo del diámetro minimo"@es ,
-                                                     "sample of counts of trees below minimum diameter"@en .
-
-
-###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfCountsOfTreesAboveMinDiameter
-:SampleOfCountsOfTreesAboveMinDiameter rdf:type owl:Class ;
-                                       rdfs:subClassOf :SampleContent ;
-                                       skos:prefLabel "Probe von Zählungen von Bäumen über dem Mindestdurchmesser"@de ,
-                                                      "muestreo de conteos de árboles encima del diámetro minimo"@es ,
-                                                      "sample of counts of trees above minimum diameter"@en ,
-                                                      "sample of counts of trees whose DBH satisfies a minimal requirement"@en .
+###  https://www.easi.uni-bayreuth.de/crossnfi#SampleMemberAccess
+:SampleMemberAccess rdf:type owl:Class ;
+                    rdfs:subClassOf :SampleClassification ;
+                    skos:definition "the classification of a sample regarding if it gives access to individual members or only on aggregate statistics (like a count or a mean for some quantity)"@en ;
+                    skos:prefLabel "Probenelementsszugriff"@de ,
+                                   "acceso de elemento de muestreo"@es ,
+                                   "sample member access"@en .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#SampleOfTreesAboveMinDiameter
@@ -2491,6 +2703,22 @@ Maximum requirements :
                          "seedling"@en .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#SetOfPlants
+:SetOfPlants rdf:type owl:Class ;
+             skos:broader "bfo : object aggregate (27)" ;
+             skos:definition "A set of which all members are plants, possibly empty.  The notion of set is more that of a datastructure in computer science than the notion of set in mathematics. A set can have an identity of its own independent of its members, eg by the way it was derived."@en ;
+             skos:prefLabel "Menge an Pflanzen"@de ,
+                            "conjunto de plantas"@es ,
+                            "set of plants"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SetOf_col_6WHCL
+:SetOf_col_6WHCL rdf:type owl:Class ;
+                 rdfs:subClassOf :MonospecificSetOfPlants ;
+                 skos:altLabel "set of Douglas-fir"@en ,
+                               "set of Pseudotsuga menziesii" .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#ShrankOrMovedInvalid
 :ShrankOrMovedInvalid rdf:type owl:Class ;
                       rdfs:subClassOf :InvalidTree ;
@@ -2520,6 +2748,22 @@ Maximum requirements :
        skos:prefLabel "Neigung"@de ,
                       "pendiente"@es ,
                       "slope"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#Species
+:Species rdf:type owl:Class ;
+         rdfs:subClassOf :PlantClassification ;
+         rdfs:seeAlso <https://en.wikipedia.org/wiki/Species> ;
+         skos:definition "A species (pl. species) is the basic unit of classification and a taxonomic rank of an organism, as well as a unit of biodiversity. It can be defined as the largest group of organisms in which any two individuals of the appropriate sexes or mating types can produce fertile offspring, typically by sexual reproduction. Other ways of defining species include their karyotype, DNA sequence, morphology, behaviour, or ecological niche."@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#SpeciesCount
+:SpeciesCount rdf:type owl:Class ;
+              rdfs:subClassOf :MonospecificSetOfPlants ;
+              rdfs:seeAlso "species count"@en ;
+              skos:definition "a set of organisms of the same species with a cardinality"@en ;
+              skos:prefLabel "Artanzahl"@de ,
+                             "conteo de especie"@es .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#StandSizeClass
@@ -2743,11 +2987,12 @@ Spanish IFN:  forest trees stocking on an area of which they cover at least 10 %
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#TreeClassification
 :TreeClassification rdf:type owl:Class ;
-                    rdfs:subClassOf :Classification ,
+                    rdfs:subClassOf :PlantClassification ,
                                     [ rdf:type owl:Restriction ;
                                       owl:onProperty :classifies ;
                                       owl:someValuesFrom :Tree
                                     ] ;
+                    skos:definition "Classifications of a plant with the plant habit of a tree, or of a set of plants all of whose members share this property."@en ;
                     skos:prefLabel "Klassifikation eines Baumes"@de ,
                                    "clasificacíon de un arból"@es ,
                                    "classification of a tree"@en .
@@ -2776,6 +3021,15 @@ Tomppo et al base point: On level terrain the base point is the point resulting 
                                    "sampling status of a tree in an inventory cycle"@en .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi#UnknownSpecies
+:UnknownSpecies rdf:type owl:Class ;
+                rdfs:subClassOf :Species ;
+                skos:definition "a species which cannot be identified by the field crew or is not known to the scientific community"@en ;
+                skos:prefLabel "especie desconocida"@es ,
+                               "unbekannte Art"@de ,
+                               "unknown species"@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi#UnknownVitalStatus
 :UnknownVitalStatus rdf:type owl:Class ;
                     rdfs:subClassOf :VitalStatus ;
@@ -2787,12 +3041,12 @@ Tomppo et al base point: On level terrain the base point is the point resulting 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#Vegetation
 :Vegetation rdf:type owl:Class ;
-            rdfs:subClassOf [ rdf:type owl:Restriction ;
+            rdfs:subClassOf :SetOfPlants ,
+                            [ rdf:type owl:Restriction ;
                               owl:onProperty geo:sfWithin ;
                               owl:someValuesFrom :Region
                             ] ;
             rdfs:isDefinedBy <https://www.easi.uni-bayreuth.de/crossnfi> ;
-            skos:broader "bfo : object aggregate (27)"@en ;
             skos:definition "community of plants found in an area, including their remains."@en ;
             skos:prefLabel "Vegetation"@de ,
                            "vegetación"@es ,
@@ -2809,7 +3063,7 @@ Tomppo et al base point: On level terrain the base point is the point resulting 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#VitalStatus
 :VitalStatus rdf:type owl:Class ;
-             rdfs:subClassOf :TreeClassification ;
+             rdfs:subClassOf :PlantClassification ;
              skos:note """there are NFI specific criteria for vital status
 
 In the US FIA trees count as alive if they have any living parts (leaves, buds, cambium) at or above the point of diameter measurement, either diameter at breast height (DBH) or diameter at root collar (DRC) depending on species. Trees that have been temporarily defoliated are still alive. If all stems of a previously tallied woodland tree were killed, cut or removed and there are new sprouts at the base, the previously tallied tree is treated as dead and the new sprouts (1.0-inch DRC and larger) as part of a new tree. 
@@ -2817,7 +3071,7 @@ In the US FIA trees count as alive if they have any living parts (leaves, buds, 
 The German BWI measures every tree alive or having died in the last 12 months. The last condition is noted down. Concrete defininitions for alive or dead are not given."""@en ;
              skos:prefLabel "Vitalstatus"@de ,
                             "estado vital"@es ,
-                            "the condition of a tree being alive or dead"@en ,
+                            "the condition of a plant being alive or dead"@en ,
                             "vital status"@en .
 
 
@@ -2868,6 +3122,15 @@ The Spanish IFN and the US FIA have  a finer classification, but the German BWI 
 #################################################################
 #    Individuals
 #################################################################
+
+###  http://qudt.org/vocab/quantitykind/AreaRatio
+quantitykind:AreaRatio rdf:type owl:NamedIndividual ,
+                                qudt:QuantityKind ;
+                       rdfs:isDefinedBy <http://qudt.org/3.5.4/vocab/quantitykind> ,
+                                        "Area Ratio"@en ,
+                                        "Flächenverhältnis"@de ,
+                                        "ratio de área"@es .
+
 
 ###  http://qudt.org/vocab/quantitykind/DimensionlessRatio
 quantitykind:DimensionlessRatio rdf:type owl:NamedIndividual ,
@@ -2936,6 +3199,67 @@ unit:M rdf:type owl:NamedIndividual ,
                   "Meter"@en-us ,
                   "Metre"@en ,
                   "Metro"@es .
+
+
+###  http://qudt.org/vocab/unit/M2-PER-HA
+unit:M2-PER-HA rdf:type owl:NamedIndividual ,
+                        qudt:Unit ;
+               qudt:hasQuantityKind quantitykind:AreaRatio ;
+               qudt:scalingOf unit:M2-PER-M2 ;
+               qudt:conversionMultiplier 0.0001 ;
+               dcterms:description "Square metres per hectare." ;
+               rdfs:isDefinedBy <http://qudt.org/3.5.4/vocab/unit> ;
+               rdfs:label "Quadratmeter pro Hektar"@de ,
+                          "Square Meter per Hectare"@en ,
+                          "metros quadrados por hectárea"@es .
+
+
+###  http://qudt.org/vocab/unit/M2-PER-M2
+unit:M2-PER-M2 rdf:type owl:NamedIndividual ,
+                        qudt:Unit ;
+               qudt:hasQuantityKind quantitykind:AreaRatio ;
+               qudt:scalingOf unit:M2-PER-M2 ;
+               qudt:conversionMultiplier 1.0 ;
+               dcterms:description "A square metre unit of area per square metre"@en ;
+               rdfs:label "Metro Cuadrado por Metro Cuadrado"@en ,
+                          "Quadratmeter pro Quadratmeter"@de ,
+                          "Square Meter per Square Meter"@en-us ,
+                          "Square Metre per Square Metre"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#BasalAreaFactor1M2-PER-HA
+:BasalAreaFactor1M2-PER-HA rdf:type owl:NamedIndividual ,
+                                    :BasalArea ;
+                           qudt:hasUnit unit:M2-PER-HA ;
+                           qudt:value 1.0 .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#BasalAreaFactor2M2-PER-HA
+:BasalAreaFactor2M2-PER-HA rdf:type owl:NamedIndividual ,
+                                    :BasalArea ;
+                           qudt:hasUnit unit:M2-PER-HA ;
+                           qudt:value 2.0 .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#BasalAreaFactor4M2-PER-HA
+:BasalAreaFactor4M2-PER-HA rdf:type owl:NamedIndividual ,
+                                    :BasalArea ;
+                           qudt:hasUnit unit:M2-PER-HA ;
+                           qudt:value 4.0 .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#FT2-PER-AC
+:FT2-PER-AC rdf:type owl:NamedIndividual ;
+            qudt:hasQuantityKind quantitykind:AreaRatio ;
+            qudt:scalingOf unit:M2-PER-M2 ;
+            qudt:conversionMultiplier 0.0000229568411386593 ;
+            rdfs:label "Pies Quadrado por Acre"@es ,
+                       "Quadratfuss per Acre"@de ,
+                       "Square Feet per Acre"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#IN2-PER-AC
+:IN2-PER-AC rdf:type owl:NamedIndividual .
 
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi#bwi

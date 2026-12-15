@@ -3,6 +3,8 @@
 d:		https://www.easi.uni-bayreuth.de/crossnfi/data/
 sh:		http://www.w3.org/ns/shacl#
 bwi:		https://www.easi.uni-bayreuth.de/crossnfi_bwi#
+col:		https://www.catalogueoflife.org/data/taxon/
+fia:		https://www.easi.uni-bayreuth.de/crossnfi_fia#
 geo:		http://www.opengis.net/ont/geosparql#
 owl:		http://www.w3.org/2002/07/owl#
 rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
@@ -34,7 +36,7 @@ target		d:TemplateCluster/fia/{statecd}_{unitcd}_{countycd}_{template} a :Templa
 source		SELECT * FROM fia.plot ;
 
 mappingId	bwi-tree
-target		d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :Tree ; :describedBy :bwi . 
+target		d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :Plant ; :describedBy :bwi ; :hasPlantHabit d:PlantHabit/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . d:PlantHabit/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :Tree . 
 source		select p.cluster_name, p.plot_name, p.implementation, t.tree_number,
 			t.tree_species , t.dbh
 			from  inventory_archive.tree t
@@ -395,7 +397,7 @@ source		select p.cluster_name, p.plot_name, p.implementation, p.inv_year, p.stan
 			and p.stand_development_phase = 1;
 
 mappingId	fia-tree
-target		d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a :Tree ; :describedBy :fia ; geo:sfWithin d:PlotMainArea/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp} . 
+target		d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a :Plant ; :describedBy :fia ; :hasPlantHabit d:PlantHabit/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} ; geo:sfWithin d:PlotMainArea/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp} . d:PlantHabit/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a :Tree . 
 source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree
 			from fia.tree t;
 
@@ -412,7 +414,7 @@ source		select statecd, unitcd, countycd, plot, subp, tree, invyr
 			where statuscd = 1 ;
 
 mappingId	fia-tree-vital-status-dead
-target		d:VitalStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :UnknownVitalStatus ; :inYear {invyr} ; :isVitalStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+target		d:VitalStatus/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree}_{invyr} a :Dead ; :inYear {invyr} ; :isVitalStatusOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
 source		select statecd, unitcd, countycd, plot, subp, tree, id_use, invyr
 			from fia.tree
 			where statuscd in (2, 3) ;
@@ -500,53 +502,113 @@ source		select statecd, unitcd, countycd, plot, subp, tree, invyr
 			where statuscd in (2, 3) and standing_dead_cd = 0;
 
 mappingId	bwi-tree-sampling-status-new-sample-tree
-target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :NewSampleTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :NewSampleTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status = 0;
 
 mappingId	bwi-tree-sampling-status-remeasured-tree
-target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :RemeasuredTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :RemeasuredTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status = 1;
 
 mappingId	bwi-tree-sampling-status-discarded-tree
-target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :DiscardedTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :DiscardedTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status in (2, 3, 4, 5, 6, 9, 12, 2002, 2007, 2008, 2012, 2017, 2022);
 
 mappingId	bwi-tree-sampling-status-invalid-tree
-target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :InvalidTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :InvalidTree ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status in (7, 10, 1111)
 
 mappingId	bwi-tree-sampling-status-sampling-error-invalid
-target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :SamplingErrorInvalid ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :SamplingErrorInvalid ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status in (8, 11);
 
 mappingId	bwi-tree-sampling-status-criteria-changed-invalid
-target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :CriteriaChangeInvalid ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:TreeSamplingStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :CriteriaChangeInvalid ; :inYear {inv_year} ; :isTreeSamplingStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status = 6;
 
 mappingId	bwi-vital-status-dead
-target		d:VitalStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :Dead ; :inYear {inv_year} ; :isVitalStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:VitalStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :Dead ; :inYear {inv_year} ; :isVitalStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status in (2, 3, 4, 5, 6, 9, 11, 12,
 			2002, 2007, 2008, 2012, 2017, 2022)
 			or damage_dead;
 
 mappingId	bwi-vital-status-alive
-target		d:VitalStatus/bwi/{cluster_name}_{plot_name}_{tree_number}_{inv_year} a :Alive ; :inYear {inv_year} ; :isVitalStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{tree_number} . 
-source		select cluster_name, plot_name, tree_number, inv_year
+target		d:VitalStatus/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number}_{inv_year} a :Alive ; :inYear {inv_year} ; :isVitalStatusOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number, inv_year
 			from inventory_archive.tree
 			where tree_status in (0, 1, 6, 7, 8, 10) and not damage_dead;
+
+mappingId	bwi-tree-col-6WHCL
+target		d:Species/Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a col:6WHCL ; :isSpeciesOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number
+			from inventory_archive.tree t
+			where t.tree_species = 40;
+
+mappingId	fia-tree-col-6WHCL
+target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a col:6WHCL ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select statecd, unitcd, countycd, plot, subp, tree, spcd
+			from fia.tree t
+			where t.spcd in (202);
+
+mappingId	bwi-other-angiosperm
+target		d:Species/Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :OtherAngiosperm ; :isSpeciesOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number
+			from inventory_archive.tree t
+			where t.tree_species  in (929);
+
+mappingId	bwi-other-angiosperm-with-short-life-expectancy
+target		d:Species/Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a bwi:OtherAngiospermWithShortLifeExpectancy ; :isSpeciesOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number
+			from inventory_archive.tree t
+			where t.tree_species  in (299, 290);
+
+mappingId	bwi-tree-other-angiosperm-with-long-life-expectancy
+target		d:Species/Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a bwi:OtherAngiospermWithLongLifeExpectancy ; :isSpeciesOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number
+			from inventory_archive.tree t
+			where t.tree_species  in (904, 190, 199);
+
+mappingId	bwi-tree-other-gymnosperm
+target		d:Species/Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :OtherGymnosperm ; :isSpeciesOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number
+			from inventory_archive.tree t
+			where t.tree_species  in (90, 99, 930);
+
+mappingId	bwi-tree-no-species
+target		d:Species/Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} a :NoSpecies ; :isSpeciesOf d:Tree/bwi/{cluster_name}_{plot_name}_{implementation}_{tree_number} . 
+source		select cluster_name, plot_name, implementation, tree_number
+			from inventory_archive.tree t
+			where t.tree_species  in (950, 951);
+
+mappingId	fia-tree-unknown_species
+target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a :UnknownSpecies ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd 
+			from fia.tree t 
+			where t.spcd = 999;
+
+mappingId	fia-tree-other-dead-gymnosperm
+target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a fia:OtherDeadGymnosperm ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd 
+			from fia.tree t 
+			where t.spcd = 299;
+
+mappingId	fia-tree-other-dead-angiosperm
+target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a fia:OtherDeadAngiosperm ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd 
+			from fia.tree t 
+			where t.spcd = 998;
 ]]
 

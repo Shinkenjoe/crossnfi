@@ -1,0 +1,44 @@
+[PrefixDeclaration]
+:		https://www.easi.uni-bayreuth.de/crossnfi_species#
+col:		https://www.catalogueoflife.org/data/taxon/
+geo:		http://www.opengis.net/ont/geosparql#
+owl:		http://www.w3.org/2002/07/owl#
+rdf:		http://www.w3.org/1999/02/22-rdf-syntax-ns#
+xml:		http://www.w3.org/XML/1998/namespace
+xsd:		http://www.w3.org/2001/XMLSchema#
+cnfi:		https://www.easi.uni-bayreuth.de/crossnfi#
+obda:		https://w3id.org/obda/vocabulary#
+qudt:		http://qudt.org/schema/qudt/
+rdfs:		http://www.w3.org/2000/01/rdf-schema#
+skos:		http://www.w3.org/2004/02/skos/core#
+
+[MappingDeclaration] @collection [[
+mappingId	cnfi-species-angiosperm
+target		col:{id} a :Class ; :subClassOf cnfi:Angiosperm . 
+source		select id from cnfi.species
+			where taxgroup in ('angiosperms', 'pteridophytes');
+
+mappingId	cnfi-species-gymnosperms
+target		col:{id} a :Class ; :subClassOf cnfi:Gymnosperm . 
+source		select id
+			from cnfi.species
+			where taxgroup = 'gymnosperms';
+
+mappingId	cnfi-species-scientific_name_and_other_col_data
+target		col:{id} rdfs:label {scientificname} ; cnfi:hasAuthor {authorship} . 
+source		select id, scientificname, authorship,
+			from cnfi.species;
+
+mappingId	cnfi-species-bwi-only-common-names-and-codes
+target		col:{id} rdfs:label {bwi_name_de}@de , {bwi_name_en}@en . 
+source		select id, bwi_name_de, bwi_name_en,
+			regexp_replace(
+			regexp_replace(
+			regexp_replace(cast(bwi_all_codes as text),
+			'{', '(', 1),
+			'}',')', 1),
+			',', ', ', 1) as bwi_codes_string
+			from cnfi.species
+			where not bwi_all_codes  is null and fia_all_codes is null;
+]]
+

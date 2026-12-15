@@ -21,7 +21,7 @@ target
 #.idea/
 
 # users shall specify credentials in the config file
-#cnfi_configuration.json
+crossnfi_utils/cnfi_configuration.json
 
 # we don't backup Cargo.lock
 Cargo.lock

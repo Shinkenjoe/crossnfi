@@ -12,5 +12,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send  + Sync + 'static
         source_columns : vec!["marker_status".to_string()],
     };
     implementation_identification(&client, table_names, vec![4]).await?;
+    
+    let drop_crate_tree_implementation = "alter table inventory_archive.tree 
+                          drop column if exists \"implementation\",
+                          add column \"implementation\" integer;"
+    let copy_to_tree =   "update inventory_archive.tree t
+                         set implementation = p.\"implementation\"
+                         from  inventory_archive.plot p 
+                         where t.plot_id = p.id;";
+
+    client.execute(drop_crate_tree_implementation, &[]).await?;
+    client.execute(copy_to_tree, &[]).await?;
     Ok(())
 }

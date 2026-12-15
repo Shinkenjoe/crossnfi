@@ -9,12 +9,75 @@
 
 <https://www.easi.uni-bayreuth.de/crossnfi_fia> rdf:type owl:Ontology ;
                                                  owl:versionIRI <https://www.easi.uni-bayreuth.de/crossnfi_fia_0.1> ;
-                                                 owl:imports <https://www.easi.uni-bayreuth.de/crossnfi_0.1> ;
                                                  <http://www.w3.org/2004/02/skos/core#note> "crosnfi models national forest inventories. This module holds entities which are only relevant for the US Forest Inventory and Analysis (FIA)"@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#altLabel
+<http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#note
+<http://www.w3.org/2004/02/skos/core#note> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://qudt.org/schema/qudt/hasUnit
+<http://qudt.org/schema/qudt/hasUnit> rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://qudt.org/schema/qudt/value
+<http://qudt.org/schema/qudt/value> rdf:type owl:DatatypeProperty .
+
 
 #################################################################
 #    Classes
 #################################################################
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#CircleSample
+cnfi:CircleSample rdf:type owl:Class .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#ConcentricCirclesSample
+cnfi:ConcentricCirclesSample rdf:type owl:Class .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#DBH
+cnfi:DBH rdf:type owl:Class .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#OtherAngiosperm
+cnfi:OtherAngiosperm rdf:type owl:Class .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#OtherGymnosperm
+cnfi:OtherGymnosperm rdf:type owl:Class .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#RingSample
+cnfi:RingSample rdf:type owl:Class .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi#TreeHeight
+cnfi:TreeHeight rdf:type owl:Class .
+
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi_fia#GrownTreeSampleFIA
 :GrownTreeSampleFIA rdf:type owl:Class ;
@@ -36,6 +99,26 @@ It contains seedlings by  species specific counts."""@en ;
                                                                     "muestreo de parcela micro FIA"@es .
 
 
+###  https://www.easi.uni-bayreuth.de/crossnfi_fia#OtherDeadAngiosperm
+:OtherDeadAngiosperm rdf:type owl:Class ;
+                     rdfs:subClassOf cnfi:OtherAngiosperm ;
+                     <http://www.w3.org/2004/02/skos/core#definition> "a dead plant for which only the membership to the angiosperms could be assessed"@en ;
+                     <http://www.w3.org/2004/02/skos/core#prefLabel> "anderer toter Bedecktsamer"@de ,
+                                                                     "other dead angiosperm"@en ,
+                                                                     "otra angiosperma muerta"@es ,
+                                                                     "unknown dead hardwood"@en .
+
+
+###  https://www.easi.uni-bayreuth.de/crossnfi_fia#OtherDeadGymnosperm
+:OtherDeadGymnosperm rdf:type owl:Class ;
+                     rdfs:subClassOf cnfi:OtherGymnosperm ;
+                     <http://www.w3.org/2004/02/skos/core#altLabel> "other dead conifer"@en ,
+                                                                    "otra gymnosperma muerta"@es ;
+                     <http://www.w3.org/2004/02/skos/core#definition> "a dead plant for which only the membership to the gymnosperms could be assesed"@en ;
+                     <http://www.w3.org/2004/02/skos/core#prefLabel> "anderer toter Nacktsamer"@de ,
+                                                                     "other dead gymnosperm"@en .
+
+
 ###  https://www.easi.uni-bayreuth.de/crossnfi_fia#SubplotSampleFIA
 :SubplotSampleFIA rdf:type owl:Class ;
                   rdfs:subClassOf cnfi:CircleSample .
@@ -44,6 +127,10 @@ It contains seedlings by  species specific counts."""@en ;
 #################################################################
 #    Individuals
 #################################################################
+
+###  http://qudt.org/vocab/unit/IN
+<http://qudt.org/vocab/unit/IN> rdf:type owl:NamedIndividual .
+
 
 ###  https://www.easi.uni-bayreuth.de/crossnfi_fia#MicroplotMaximumDBH_FIA
 :MicroplotMaximumDBH_FIA rdf:type owl:NamedIndividual ,
