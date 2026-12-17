@@ -289,8 +289,8 @@ source		select * from fia.plot_subarea
 			cond_nonsample_reasn_cd in (2, 3);
 
 mappingId	bwi-plot-subarea
-target		d:PlotSubArea/bwi/{cluster_name}_{plot_name}_{implementation}_{invyr} a :PlotSubArea ; :describedBy :bwi ; :inYear {inv_year}^^xsd:int . 
-source		select distinct cluster_name, plot_name, implementation, cast(inv_year as text) invyr, inv_year from inventory_archive.plot ;
+target		d:PlotSubArea/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} a :PlotSubArea ; :describedBy :bwi ; :inYear {inv_year}^^xsd:int . 
+source		select distinct cluster_name, plot_name, implementation, inv_year from inventory_archive.plot ;
 
 mappingId	bwi-forest-plot-subarea
 target		d:PlotSubArea/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} a :ForestPlotSubarea ; :hasLandUse d:LandUse/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} . d:LandUse/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} a :Forest ; :inYear {inv_year} . 
@@ -595,20 +595,35 @@ source		select cluster_name, plot_name, implementation, tree_number
 
 mappingId	fia-tree-unknown_species
 target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a :UnknownSpecies ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
-source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd 
-			from fia.tree t 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd
+			from fia.tree t
 			where t.spcd = 999;
 
 mappingId	fia-tree-other-dead-gymnosperm
 target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a fia:OtherDeadGymnosperm ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
-source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd 
-			from fia.tree t 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd
+			from fia.tree t
 			where t.spcd = 299;
 
 mappingId	fia-tree-other-dead-angiosperm
 target		d:Species/Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} a fia:OtherDeadAngiosperm ; :isSpeciesOf d:Tree/fia/{statecd}_{unitcd}_{countycd}_{plot}_{subp}_{tree} . 
-source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd 
-			from fia.tree t 
+source		select t.statecd, t.unitcd, t.countycd, t.plot, t.subp, t.tree, t.spcd
+			from fia.tree t
 			where t.spcd = 998;
+
+mappingId	bwi-aggregate-angle-count-sample-of-trees-above-4m-height
+target		d:AggregateAngleCount/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} a bwi:AggregateAngleCountSampleOfTressAbove4mHeight ; :inYear {inv_year} ; :describedBy :bwi ; geo:sfWithin d:PlotSubArea/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} . 
+source		select distinct cluster_name, plot_name, implementation, inv_year from inventory_archive.plot ;
+
+mappingId	bwi-single-angle-count-main-stocking-nonreflected-col-6WHCL
+target		d:SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL a :SingleAngleCountSample ; :inYear {inv_year} ; :hasBasalAreaFactor :basalAreaFactor{baf}M2-PER-HA ; :isSubsetOf d:AggregateAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year} ; :describedBy :bwi ; geo:sfWithin d:PlotSubArea/bwi/{cluster_name}_{plot_name}_{implementation}_{inv_year} ; :hasCount d:Count/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL . d:Species/SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL a col:6WHCL ; :isSpeciesOf d:SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL ; :inYear {inv_year} . d:ReflectionStatus/SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL a :{reflection_class} ; :isReflectionStatusOf d:SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL ; :inYear {inv_year} . d:StockingStorey/SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL a bwi:{stocking_class} ; bwi:isStockingStoreyOf d:SingleAngleCountSample/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL ; :inYear {inv_year} . d:Count/bwi/structure_gt4m/{cluster_name}_{plot_name}_{implementation}_{inv_year}_main_stocking_nonreflected_col_6WHCL a :Count ; qudt:value {cnt}^^xsd:integer ; :inYear {inv_year} . 
+source		select p.cluster_name, p.plot_name, p."implementation", p.inv_year, p.trees_greater_4meter_basal_area_factor baf,
+			p.trees_greater_4meter_mirrored,  sgm.count  
+			from inventory_archive.plot p
+			join inventory_archive.structure_gt4m sgm 
+			on sgm.plot_id = p.id 
+			where sgm.tree_species in (40) and 
+			      sgm.stock_layer = 1 and 
+			      not sgm.is_mirrored ;
 ]]
 

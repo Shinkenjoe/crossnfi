@@ -79,7 +79,7 @@ fn map_superclass(taxgroup: Option<&str>) -> Option<&'static str> {
 }
 
 /// Formats a single `SpeciesRecord` into a Turtle block.
-fn format_species_ttl(rec: &SpeciesRecord) -> Result<(String, String)> {
+fn format_species_ttl(rec: &SpeciesRecord) -> Result<(String, String, String)> {
     let mut predicates: Vec<String> = Vec::new();
 
     // 1. rdf:type owl:Class
@@ -158,7 +158,10 @@ fn format_species_ttl(rec: &SpeciesRecord) -> Result<(String, String)> {
         predicates.join(&format!(" ;\n{}", indent))
     )?;
 
-    Ok((out, odba_species_entries(&rec.bwi_all_codes, &rec.fia_all_codes, &rec.id)))
+    Ok((out, 
+        odba_species_entries(&rec.bwi_all_codes, &rec.fia_all_codes, &rec.id), 
+        odba_bwi_single_angle_count_species(&rec.bwi_all_codes, &rec.id)
+    ))
 }
 
 
@@ -207,6 +210,111 @@ source		select id,
 }
 
 
+struct BWIAngleCountVariant<'a> {
+    reflection_class : &'a str, 
+    reflection_name : &'a str,
+    reflection_not : &'a str, 
+    stocking_class : &'a str,
+    stocking_name : &'a str, 
+    stocking_code : i32,             
+}
+
+
+fn odba_bwi_angle_count_single_variant(bwi_codes: &str,
+                                id: &str, 
+                                BWIAngleCountVariant { 
+                                    reflection_class,
+                                    reflection_name,
+                                    reflection_not,
+                                    stocking_class,
+                                    stocking_name,
+                                    stocking_code }: BWIAngleCountVariant) -> String {
+
+    format!("\
+mappingId	bwi-single-angle-count-{stocking_name}-{reflection_name}-col-{id}
+target		d:SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} a :SingleAngleCountSample ; :inYear {{inv_year}} ; :hasBasalAreaFactor :basalAreaFactor{{baf}}M2-PER-HA ; :isSubsetOf d:AggregateAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}} ;:describedBy :bwi ; geo:sfWithin d:PlotSubArea/bwi/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}} ; :hasCount  d:Count/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id}  . d:Species/SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} a col:{id} ; :isSpeciesOf d:SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} ; :inYear {{inv_year}} . d:ReflectionStatus/SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} a :{reflection_class} ; :isReflectionStatusOf d:SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} ; :inYear {{inv_year}} . d:StockingStorey/SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} a bwi:{stocking_class} ;bwi:isStockingStoreyOf d:SingleAngleCountSample/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} ; :inYear {{inv_year}} . d:Count/bwi/structure_gt4m/{{cluster_name}}_{{plot_name}}_{{implementation}}_{{inv_year}}_{stocking_name}_{reflection_name}_col_{id} a :Count ; qudt:value {{cnt}}^^xsd:integer ; :inYear {{inv_year}} .
+source		select p.cluster_name, p.plot_name, p.\"implementation\",
+                        p.inv_year, p.trees_greater_4meter_basal_area_factor baf,
+			p.trees_greater_4meter_mirrored,  sgm.count as cnt
+			from inventory_archive.plot p
+			join inventory_archive.structure_gt4m sgm 
+			on sgm.plot_id = p.id 
+			where sgm.tree_species in ({bwi_codes}) and 
+			      sgm.stock_layer = {stocking_code} and 
+			      {reflection_not} sgm.is_mirrored ;\n\n")
+}
+
+fn odba_bwi_single_angle_count_species(bwi_codes: &Option<Vec<i32>>,
+                                       id: &str) -> String {
+    // early exits
+    let mut result = String::new(); 
+    if bwi_codes.is_none() { return result; }
+    let bwi_codes = bwi_codes.as_ref().unwrap();
+    if bwi_codes.is_empty() {return result; }
+    let bwi_codes : String = bwi_codes.iter()
+        .map(|i| i.to_string())
+        .collect::<Vec<_>>()
+        .join(", ");
+    // create the variants 
+    let variants = vec![
+        BWIAngleCountVariant{
+            reflection_class : ":Reflected", 
+            reflection_name : "reflected",
+            reflection_not : "", 
+            stocking_class : "bwi:MainStocking",
+            stocking_name : "main_stocking", 
+            stocking_code : 1,             
+        }, 
+        BWIAngleCountVariant{
+            reflection_class : ":NonReflected", 
+            reflection_name : "nonreflected",
+            reflection_not : "not", 
+            stocking_class : "bwi:MainStocking",
+            stocking_name : "main_stocking", 
+            stocking_code : 1,             
+        },
+        BWIAngleCountVariant{
+            reflection_class : ":Reflected", 
+            reflection_name : "reflected",
+            reflection_not : "", 
+            stocking_class : "bwi:ResidualStocking",
+            stocking_name : "residual_stocking", 
+            stocking_code : 3,             
+        }, 
+        BWIAngleCountVariant{
+            reflection_class : ":NonReflected", 
+            reflection_name : "nonreflected",
+            reflection_not : "not", 
+            stocking_class : "bwi:ResidualStocking",
+            stocking_name : "residual_stocking", 
+            stocking_code : 3,             
+        },
+        BWIAngleCountVariant{
+            reflection_class : ":Reflected", 
+            reflection_name : "reflected",
+            reflection_not : "", 
+            stocking_class : "bwi:ConsideredInSampleOfTreesLower4m",
+            stocking_name : "considered_lower4m", 
+            stocking_code : 9,             
+        }, 
+        BWIAngleCountVariant{
+            reflection_class : ":NonReflected", 
+            reflection_name : "nonreflected",
+            reflection_not : "not", 
+            stocking_class : "bwi:ConsideredInSampleOfTreesLower4m",
+            stocking_name : "considered_lower4m", 
+            stocking_code : 9,             
+        }
+
+
+    ];
+    
+    for variant in variants {
+        result.push_str(&odba_bwi_angle_count_single_variant(
+            &bwi_codes, id, variant).as_str());
+    }        
+    result
+}
 
 
 
@@ -253,14 +361,17 @@ async fn main() -> Result<()> {
          @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n",
     );
 
-    let mut odba_buffer = String::new();
+    let mut odba_species_buffer = String::new();
+    let mut odba_bwi_angle_buffer = String::new();
 
     let mut count = 0usize;
     for row in rows {
         let record = SpeciesRecord::try_from(row)?;
-        let (ttl_block, odba_block) = format_species_ttl(&record)?;
+        let (ttl_block, odba_species_block, odba_bwi_angle_block) = format_species_ttl(
+            &record)?;
         ttl_buffer.push_str(&ttl_block);
-        odba_buffer.push_str(&odba_block);
+        odba_species_buffer.push_str(&odba_species_block);
+        odba_bwi_angle_buffer.push_str(&odba_bwi_angle_block);
         count += 1;
     }
 
@@ -270,8 +381,13 @@ async fn main() -> Result<()> {
 
     let output_file = manifest_dir.join("data/cnfi_create_species_owl_classes\
                                          /cnfi_species.odba_part");
-    sh.write_file(&output_file, &odba_buffer)
-        .context("Failed to write TTL file")?;
+    sh.write_file(&output_file, &odba_species_buffer)
+        .context("Failed to write species odba file")?;
+
+    let output_file = manifest_dir.join("data/cnfi_create_species_owl_classes\
+                                             /cnfi_bwi_angle_count.odba_part");
+    sh.write_file(&output_file, &odba_bwi_angle_buffer)
+        .context("Failed to write bwi angle count odba file")?;
 
 
     let output_file = manifest_dir.join("data/cnfi_create_species_owl_classes\
